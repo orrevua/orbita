@@ -1129,32 +1129,15 @@
           "billing"
         ],
         "summary": "Payment Webhook",
-        "description": "Único caminho de liberação de acesso. Nunca liberar pelo redirect de sucesso.",
+        "description": "Único caminho de liberação de acesso. Nunca liberar pelo redirect de sucesso.\n\nO corpo é livre porque cada gateway manda o seu: quem entende o formato é o\nadapter. Os headers vão junto porque é neles que vem a assinatura.",
         "operationId": "paymentWebhook",
-        "parameters": [
-          {
-            "name": "x-signature",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Signature"
-            }
-          }
-        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebhookIn"
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Payload"
               }
             }
           }
@@ -3988,46 +3971,6 @@
           "type"
         ],
         "title": "ValidationError"
-      },
-      "WebhookIn": {
-        "properties": {
-          "kind": {
-            "type": "string",
-            "title": "Kind"
-          },
-          "provider_ref": {
-            "type": "string",
-            "title": "Provider Ref"
-          },
-          "user_id": {
-            "type": "string",
-            "title": "User Id"
-          },
-          "amount_cents": {
-            "type": "integer",
-            "title": "Amount Cents",
-            "default": 0
-          },
-          "report_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Report Id"
-          }
-        },
-        "type": "object",
-        "required": [
-          "kind",
-          "provider_ref",
-          "user_id"
-        ],
-        "title": "WebhookIn",
-        "description": "Evento do gateway, não do navegador.\n\nEsta é a única entrada em que `user_id` vem de fora da sessão, e só é aceita\ndepois de conferir a assinatura HMAC do provedor."
       },
       "WebhookOut": {
         "properties": {
