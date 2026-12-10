@@ -18,7 +18,7 @@ export function TodayPanel({ today }: { today: TodayOut }) {
   const hasFertility = prediction !== null && 'ovulation_date' in prediction
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:grid lg:auto-rows-min lg:grid-cols-2">
       {today.phase || prediction ? (
         <Card className="flex flex-col items-center gap-3">
           {today.phase ? (

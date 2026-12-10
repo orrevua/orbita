@@ -11,7 +11,7 @@ function ReportsRoute() {
   return (
     <>
       <PageHeader title={reportsCopy.title} subtitle={reportsCopy.subtitle} />
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:grid lg:auto-rows-min lg:grid-cols-2">
         <NewReportForm
           onCreated={(report) =>
             void navigate({ to: '/relatorios/$id', params: { id: report.id } })

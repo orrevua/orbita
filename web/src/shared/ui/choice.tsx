@@ -19,6 +19,9 @@ type Props<T extends string> = {
   legendHidden?: boolean
 }
 
+// Com muitas opções curtas a coluna única fica longa demais em tela larga.
+const MANY_OPTIONS = 6
+
 /** Lista de escolha única (radiogroup nativo: teclado e leitor de tela funcionam). */
 export function ChoiceList<T extends string>({
   legend,
@@ -29,12 +32,20 @@ export function ChoiceList<T extends string>({
   name,
   legendHidden = false,
 }: Props<T>) {
+  const dense = options.length >= MANY_OPTIONS && options.every((o) => !o.description)
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className={legendHidden ? 'sr-only' : 'mb-1 font-title text-lg font-bold text-ink'}>
+    <fieldset className={cn('flex flex-col gap-3', dense && 'sm:grid sm:grid-cols-2')}>
+      <legend
+        className={cn(
+          legendHidden ? 'sr-only' : 'mb-1 font-title text-lg font-bold text-ink',
+          dense && !legendHidden && 'sm:col-span-2',
+        )}
+      >
         {legend}
       </legend>
-      {hint && !legendHidden ? <p className="-mt-1 mb-1 text-sm text-muted">{hint}</p> : null}
+      {hint && !legendHidden ? (
+        <p className={cn('-mt-1 mb-1 text-sm text-muted', dense && 'sm:col-span-2')}>{hint}</p>
+      ) : null}
       {options.map((option) => (
         <label
           key={option.value}
