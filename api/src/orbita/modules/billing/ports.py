@@ -1,8 +1,9 @@
 """Port do gateway de pagamento. Só checkout hospedado: nunca vemos cartão."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Protocol
+from typing import Any, Protocol
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,14 +29,22 @@ class WebhookEvent:
 class PaymentGateway(Protocol):
     name: str
 
-    def create_subscription_checkout(self, *, user_id: str, plan_code: str) -> Checkout: ...
-
-    def create_one_off_checkout(
-        self, *, user_id: str, report_id: str, amount_cents: int
+    async def create_subscription_checkout(
+        self, *, user_id: str, payer_email: str, plan_code: str
     ) -> Checkout: ...
 
-    def cancel_subscription(self, *, provider_ref: str) -> None: ...
+    async def create_one_off_checkout(
+        self, *, user_id: str, payer_email: str, report_id: str, amount_cents: int
+    ) -> Checkout: ...
 
-    def parse_webhook(self, *, payload: dict[str, object], signature: str | None) -> WebhookEvent:
-        """Valida a assinatura do webhook e devolve o evento normalizado."""
+    async def cancel_subscription(self, *, provider_ref: str) -> None: ...
+
+    async def parse_webhook(
+        self, *, payload: Mapping[str, Any], headers: Mapping[str, str]
+    ) -> WebhookEvent | None:
+        """Valida a assinatura e normaliza o evento.
+
+        Devolve `None` quando o gateway manda um aviso que não muda acesso
+        (o Mercado Pago manda vários), para o webhook responder 200 sem agir.
+        """
         ...

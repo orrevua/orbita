@@ -34,7 +34,13 @@ class Settings(BaseSettings):
     cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
     terms_version: str = Field(default="2026-01-v1", alias="TERMS_VERSION")
 
-    payment_provider: Literal["fake"] = Field(default="fake", alias="PAYMENT_PROVIDER")
+    payment_provider: Literal["fake", "mercadopago"] = Field(
+        default="fake", alias="PAYMENT_PROVIDER"
+    )
+    # Token de produção do Mercado Pago. Vazio enquanto o provider for `fake`.
+    mercadopago_access_token: str = Field(default="", alias="MERCADOPAGO_ACCESS_TOKEN")
+    # URL pública desta API: o gateway precisa dela para chamar o webhook.
+    public_api_url: str = Field(default="http://localhost:8000", alias="PUBLIC_API_URL")
     payment_webhook_secret: str = Field(
         default="dev-webhook-secret", alias="PAYMENT_WEBHOOK_SECRET"
     )

@@ -26,9 +26,9 @@ import type {
   EntitlementsOut,
   HTTPValidationError,
   OneOffCheckoutIn,
+  PaymentWebhookBody,
   PlanOut,
   SubscriptionOut,
-  WebhookIn,
   WebhookOut,
 } from '.././model'
 
@@ -532,14 +532,17 @@ export const useStartOneOffReportCheckout = <TError = HTTPValidationError, TCont
 }
 /**
  * Único caminho de liberação de acesso. Nunca liberar pelo redirect de sucesso.
+
+O corpo é livre porque cada gateway manda o seu: quem entende o formato é o
+adapter. Os headers vão junto porque é neles que vem a assinatura.
  * @summary Payment Webhook
  */
-export const paymentWebhook = (webhookIn: WebhookIn, signal?: AbortSignal) => {
+export const paymentWebhook = (paymentWebhookBody: PaymentWebhookBody, signal?: AbortSignal) => {
   return apiFetch<WebhookOut>({
     url: `/api/v1/billing/webhook`,
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    data: webhookIn,
+    data: paymentWebhookBody,
     signal,
   })
 }
@@ -551,13 +554,13 @@ export const getPaymentWebhookMutationOptions = <
   mutation?: UseMutationOptions<
     Awaited<ReturnType<typeof paymentWebhook>>,
     TError,
-    { data: WebhookIn },
+    { data: PaymentWebhookBody },
     TContext
   >
 }): UseMutationOptions<
   Awaited<ReturnType<typeof paymentWebhook>>,
   TError,
-  { data: WebhookIn },
+  { data: PaymentWebhookBody },
   TContext
 > => {
   const mutationKey = ['paymentWebhook']
@@ -569,7 +572,7 @@ export const getPaymentWebhookMutationOptions = <
 
   const mutationFn: MutationFunction<
     Awaited<ReturnType<typeof paymentWebhook>>,
-    { data: WebhookIn }
+    { data: PaymentWebhookBody }
   > = (props) => {
     const { data } = props ?? {}
 
@@ -580,7 +583,7 @@ export const getPaymentWebhookMutationOptions = <
 }
 
 export type PaymentWebhookMutationResult = NonNullable<Awaited<ReturnType<typeof paymentWebhook>>>
-export type PaymentWebhookMutationBody = WebhookIn
+export type PaymentWebhookMutationBody = PaymentWebhookBody
 export type PaymentWebhookMutationError = HTTPValidationError
 
 /**
@@ -591,7 +594,7 @@ export const usePaymentWebhook = <TError = HTTPValidationError, TContext = unkno
     mutation?: UseMutationOptions<
       Awaited<ReturnType<typeof paymentWebhook>>,
       TError,
-      { data: WebhookIn },
+      { data: PaymentWebhookBody },
       TContext
     >
   },
@@ -599,7 +602,7 @@ export const usePaymentWebhook = <TError = HTTPValidationError, TContext = unkno
 ): UseMutationResult<
   Awaited<ReturnType<typeof paymentWebhook>>,
   TError,
-  { data: WebhookIn },
+  { data: PaymentWebhookBody },
   TContext
 > => {
   const mutationOptions = getPaymentWebhookMutationOptions(options)

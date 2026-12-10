@@ -10,6 +10,7 @@ export const common = {
   loading: 'Carregando…',
   genericError: 'Algo deu errado. Tente de novo em instantes.',
   nav: {
+    label: 'Navegação principal',
     home: 'Início',
     calendar: 'Registros',
     insights: 'Insights',

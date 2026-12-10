@@ -1,6 +1,8 @@
 """Casos de uso de cobrança. `get_entitlements` é a única fonte de acesso pago."""
 
+from collections.abc import Mapping
 from datetime import UTC, datetime
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -10,6 +12,7 @@ from orbita.core.errors import NotFound
 from orbita.modules.analytics.service import AnalyticsService
 from orbita.modules.billing import domain
 from orbita.modules.billing.adapters.fake import FakePaymentGateway
+from orbita.modules.billing.adapters.mercadopago import MercadoPagoGateway
 from orbita.modules.billing.models import Payment, Subscription
 from orbita.modules.billing.ports import PaymentGateway, WebhookEvent
 from orbita.modules.billing.repository import BillingRepository
@@ -22,7 +25,9 @@ from orbita.modules.billing.schemas import (
 
 
 def build_gateway() -> PaymentGateway:
-    # TODO(open-question): escolher o gateway real e somar o adapter aqui.
+    """O gateway vem de `PAYMENT_PROVIDER`; o service não conhece nenhum deles."""
+    if settings.payment_provider == "mercadopago":
+        return MercadoPagoGateway()
     return FakePaymentGateway()
 
 
@@ -85,16 +90,19 @@ class BillingService:
             plan_code=plan.code if plan else None,
         )
 
-    async def start_subscription_checkout(self, user_id: str) -> CheckoutOut:
+    async def start_subscription_checkout(self, user_id: str, payer_email: str) -> CheckoutOut:
         await self.ensure_plans()
-        checkout = self.gateway.create_subscription_checkout(
-            user_id=user_id, plan_code=domain.PLUS_MONTHLY_CODE
+        checkout = await self.gateway.create_subscription_checkout(
+            user_id=user_id, payer_email=payer_email, plan_code=domain.PLUS_MONTHLY_CODE
         )
         return CheckoutOut(checkout_url=checkout.checkout_url)
 
-    async def start_one_off_checkout(self, user_id: str, report_id: str) -> CheckoutOut:
-        checkout = self.gateway.create_one_off_checkout(
+    async def start_one_off_checkout(
+        self, user_id: str, payer_email: str, report_id: str
+    ) -> CheckoutOut:
+        checkout = await self.gateway.create_one_off_checkout(
             user_id=user_id,
+            payer_email=payer_email,
             report_id=report_id,
             amount_cents=settings.full_report_price_cents,
         )
@@ -104,7 +112,7 @@ class BillingService:
         subscription = await self.repo.get_subscription(user_id)
         if subscription is None:
             raise NotFound("Você não tem assinatura ativa.")
-        self.gateway.cancel_subscription(provider_ref=subscription.provider_ref)
+        await self.gateway.cancel_subscription(provider_ref=subscription.provider_ref)
         subscription.status = domain.STATUS_CANCELED
         await self.db.flush()
         await self.analytics.record(user_id, "subscription_canceled")
@@ -115,13 +123,15 @@ class BillingService:
         subscription = await self.repo.get_subscription(user_id)
         if subscription is None:
             return
-        self.gateway.cancel_subscription(provider_ref=subscription.provider_ref)
+        await self.gateway.cancel_subscription(provider_ref=subscription.provider_ref)
         subscription.status = domain.STATUS_CANCELED
         await self.db.flush()
 
-    async def handle_webhook(self, payload: dict[str, object], signature: str | None) -> bool:
+    async def handle_webhook(self, payload: Mapping[str, Any], headers: Mapping[str, str]) -> bool:
         """A liberação acontece só aqui. Idempotente por `provider_ref`."""
-        event = self.gateway.parse_webhook(payload=payload, signature=signature)
+        event = await self.gateway.parse_webhook(payload=payload, headers=headers)
+        if event is None:
+            return False  # aviso que não muda acesso
         if event.kind == "one_off_paid":
             return await self._handle_one_off(event)
         return await self._handle_subscription(event)

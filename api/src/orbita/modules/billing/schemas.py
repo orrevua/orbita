@@ -36,19 +36,5 @@ class OneOffCheckoutIn(BaseModel):
     report_id: str
 
 
-class WebhookIn(BaseModel):
-    """Evento do gateway, não do navegador.
-
-    Esta é a única entrada em que `user_id` vem de fora da sessão, e só é aceita
-    depois de conferir a assinatura HMAC do provedor.
-    """
-
-    kind: str
-    provider_ref: str
-    user_id: str
-    amount_cents: int = 0
-    report_id: str | None = None
-
-
 class WebhookOut(BaseModel):
     processed: bool

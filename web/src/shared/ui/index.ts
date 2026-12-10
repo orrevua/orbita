@@ -1,4 +1,4 @@
-export { AppShell, PageHeader } from './app-shell'
+export { AppShell, Column, PageColumns, PageHeader } from './app-shell'
 export { Button } from './button'
 export { Card, CardTitle } from './card'
 export { ChipGroup, ChoiceList, type ChoiceOption } from './choice'

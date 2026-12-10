@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useBuyReport } from '@/features/billing'
-import { downloadReportPdf, isPaymentRequired, ReportContent, useReport } from '@/features/reports'
+import { isPaymentRequired, ReportContent, useReport, usePdfDownload } from '@/features/reports'
 import { common, reportsCopy } from '@/shared/copy'
 import { Button, Card, CardTitle, ErrorMessage, Loading, PageHeader } from '@/shared/ui'
 
@@ -10,6 +10,7 @@ function ReportRoute() {
   const [includeNotes] = useState(false)
   const { data, isPending, error } = useReport(id, includeNotes)
   const buy = useBuyReport()
+  const pdf = usePdfDownload(id)
 
   if (isPending) return <Loading />
 
@@ -40,9 +41,14 @@ function ReportRoute() {
       <PageHeader title={reportsCopy.title} subtitle={reportsCopy.kindLabel[data.kind]} />
       <div className="flex flex-col gap-4">
         <ReportContent content={data} />
-        <Button size="full" onClick={() => void downloadReportPdf(id, includeNotes)}>
-          {reportsCopy.downloadPdf}
+        <Button
+          size="full"
+          disabled={pdf.pending}
+          onClick={() => void pdf.download(includeNotes)}
+        >
+          {pdf.pending ? common.loading : reportsCopy.downloadPdf}
         </Button>
+        {pdf.error ? <ErrorMessage>{pdf.error}</ErrorMessage> : null}
       </div>
     </>
   )
