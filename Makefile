@@ -26,6 +26,9 @@ dev: ## sobe api (:8000) e web (:5173)
 dev-api: ## sobe só a api
 	cd $(API) && uv run uvicorn orbita.main:app --reload --port 8000
 
+dev-api-docker: ## sobe a api em container (resolve o PDF no Windows/macOS)
+	docker compose up --build api
+
 dev-web: ## sobe só o web
 	cd $(WEB) && pnpm dev
 
@@ -66,5 +69,5 @@ new-module: ## cria um módulo no backend: make new-module name=x
 new-feature: ## cria uma feature no front: make new-feature name=x
 	@python3 scripts/new_feature.py $(name)
 
-.PHONY: help install db-up db-down dev dev-api dev-web migrate migration seed secret \
+.PHONY: help install db-up db-down dev dev-api dev-api-docker dev-web migrate migration seed secret \
         openapi gen-api check-api check-web check-gen check new-module new-feature
