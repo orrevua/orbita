@@ -193,6 +193,8 @@ export const reportsCopy = {
   list: 'Seus relatórios',
   empty: 'Você ainda não gerou nenhum relatório.',
   open: 'Abrir',
+  pdfError:
+    'Não conseguimos gerar o PDF agora. Tente de novo; se continuar, fale com a gente.',
   downloadPdf: 'Baixar PDF',
   pendingPayment: 'Pagamento pendente',
   ready: 'Pronto',

@@ -87,7 +87,13 @@ redirect de sucesso. O `external_reference` (`sub|<user_id>` e
 > Mercado Pago real** — valide em sandbox antes de abrir para o público,
 > especialmente a assinatura do webhook e a renovação mensal.
 
-## 6. Primeiro admin
+## 6. PDF do relatório
+
+A imagem do `api/Dockerfile` já instala as libs de render do WeasyPrint
+(Pango/Cairo) e fontes. Em outro host, garanta esses pacotes: sem eles a rota do
+PDF responde 503 `pdf_indisponivel` e o resto do app segue funcionando.
+
+## 7. Primeiro admin
 
 Não há tela. Depois de criar a conta pelo app, rode no SQL Editor do Supabase:
 

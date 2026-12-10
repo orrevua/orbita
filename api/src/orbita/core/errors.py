@@ -57,3 +57,9 @@ class PaymentRequired(DomainError):
     status_code = 402
     code = "pagamento_necessario"
     message = "Esse recurso faz parte do Órbita Plus."
+
+
+class ServiceUnavailable(DomainError):
+    status_code = 503
+    code = "servico_indisponivel"
+    message = "Esse recurso está indisponível agora. Tente de novo em instantes."

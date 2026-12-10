@@ -45,6 +45,14 @@ cd web && pnpm dev
 
 `pnpm` vem com o Node 20+: `corepack enable && corepack prepare pnpm@latest --activate`.
 
+### PDF do relatório
+
+O PDF é gerado com WeasyPrint, que precisa das libs de render do Pango/Cairo.
+No Linux e no macOS (`brew install pango`) costuma funcionar direto; **no Windows
+é preciso instalar o GTK3 runtime**, senão só essa rota responde 503
+`pdf_indisponivel` — o resto do app continua de pé. Em WSL ou no container do
+`api/Dockerfile` as libs já vêm junto.
+
 ## Deploy
 
 Vercel (front) + Fly.io (API) + Supabase (banco): ver `docs/deploy.md`.

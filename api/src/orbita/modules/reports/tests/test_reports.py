@@ -1,5 +1,8 @@
 """Relatório básico grátis, completo pago e isolamento entre usuárias."""
 
+import sys
+
+import pytest
 from httpx import AsyncClient
 
 from orbita.modules.billing.adapters.fake import signature_for
@@ -134,3 +137,16 @@ async def test_period_backwards_is_rejected(client: AsyncClient, user_a: dict[st
         json={"kind": "basic", "period_start": "2026-10-01", "period_end": "2026-09-01"},
     )
     assert response.status_code == 422
+
+
+async def test_pdf_without_weasyprint_says_so(
+    client: AsyncClient, user_a: dict[str, object], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sem as libs de render (comum no Windows) a resposta é clara, não um 500."""
+    monkeypatch.setitem(sys.modules, "weasyprint", None)
+    report = (await client.post("/me/reports", json={"kind": "basic", **PERIOD})).json()
+
+    response = await client.get(f"/me/reports/{report['id']}/pdf")
+
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "pdf_indisponivel"
