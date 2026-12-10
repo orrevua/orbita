@@ -2,6 +2,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useLogOutMutation, useMe } from '@/features/auth'
 import { ConsentSettings } from '@/features/consent'
+import { DeleteAccountSection, ExportSection } from '@/features/privacy'
 import {
   ConditionsSection,
   ContraceptionSection,
@@ -40,6 +41,15 @@ function AccountRoute() {
         <ContraceptionSection current={data.contraception} />
         <ConditionsSection current={data.conditions} />
         <ConsentSettings />
+
+        <section className="flex flex-col gap-4">
+          <div>
+            <h2 className="font-title text-lg font-bold">{profileCopy.privacySection.title}</h2>
+            <p className="text-sm text-muted">{profileCopy.privacySection.description}</p>
+          </div>
+          <ExportSection />
+          <DeleteAccountSection />
+        </section>
 
         <Button variant="secondary" size="full" onClick={() => logOut.mutate()}>
           {authCopy.logOut}

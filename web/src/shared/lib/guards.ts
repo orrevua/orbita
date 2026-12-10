@@ -36,8 +36,9 @@ export async function requireReadyAccount(queryClient: QueryClient): Promise<MeO
   return me
 }
 
+/** O painel não depende de onboarding: quem administra pode não usar o app. */
 export async function requireAdmin(queryClient: QueryClient): Promise<MeOut> {
-  const me = await requireReadyAccount(queryClient)
+  const me = await requireSession(queryClient)
   if (me.role !== 'admin') throw redirect({ to: '/hoje' })
   return me
 }
