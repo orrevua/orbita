@@ -23,6 +23,32 @@ make seed                     # catálogos (sintomas, locais de dor) e planos
 make dev                      # api em :8000 e web em :5173
 ```
 
+### Sem `make` (Windows, ou macOS sem as command line tools)
+
+`make` não vem instalado nesses sistemas. No Windows, o caminho mais tranquilo é
+rodar tudo dentro do WSL (`wsl --install`), porque o `make dev` usa recursos de
+bash de verdade. Sem isso, os comandos crus equivalentes:
+
+```bash
+python -c "import base64,os;print(base64.b64encode(os.urandom(32)).decode())"  # secret
+docker compose up -d db                                                        # db-up
+cd api && uv sync --all-extras && cd ../web && pnpm install && cd ..           # install
+cd api && uv run alembic upgrade head && uv run python -m orbita.seed && cd .. # migrate + seed
+```
+
+Para subir, dois terminais:
+
+```bash
+cd api && uv run uvicorn orbita.main:app --reload --port 8000
+cd web && pnpm dev
+```
+
+`pnpm` vem com o Node 20+: `corepack enable && corepack prepare pnpm@latest --activate`.
+
+## Deploy
+
+Vercel (front) + Fly.io (API) + Supabase (banco): ver `docs/deploy.md`.
+
 ## Comandos
 
 | Comando | O que faz |
