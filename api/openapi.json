@@ -871,6 +871,480 @@
           }
         }
       }
+    },
+    "/api/v1/me/insights": {
+      "get": {
+        "tags": [
+          "insights"
+        ],
+        "summary": "Get Insights",
+        "operationId": "getInsights",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightsOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plans": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "List Plans",
+        "operationId": "listPlans",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PlanOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listplans"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/entitlements": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Get Entitlements",
+        "operationId": "getEntitlements",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntitlementsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/subscription": {
+      "get": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Get Subscription",
+        "operationId": "getSubscription",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Cancel Subscription",
+        "operationId": "cancelSubscription",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/subscription/checkout": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Start Subscription Checkout",
+        "operationId": "startSubscriptionCheckout",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/reports/checkout": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Start One Off Checkout",
+        "operationId": "startOneOffReportCheckout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OneOffCheckoutIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/billing/webhook": {
+      "post": {
+        "tags": [
+          "billing"
+        ],
+        "summary": "Payment Webhook",
+        "description": "Único caminho de liberação de acesso. Nunca liberar pelo redirect de sucesso.",
+        "operationId": "paymentWebhook",
+        "parameters": [
+          {
+            "name": "x-signature",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Signature"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebhookIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/reports": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "List Reports",
+        "operationId": "listReports",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReportSummaryOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listreports"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Create Report",
+        "operationId": "createReport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportSummaryOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/reports/{report_id}": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Get Report",
+        "operationId": "getReport",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "include_notes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Notes"
+            }
+          },
+          {
+            "name": "questions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Questions"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportContentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/reports/{report_id}/pdf": {
+      "get": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "Get Report Pdf",
+        "operationId": "getReportPdf",
+        "parameters": [
+          {
+            "name": "report_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Report Id"
+            }
+          },
+          {
+            "name": "include_notes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Notes"
+            }
+          },
+          {
+            "name": "questions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Questions"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "application/pdf": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -992,6 +1466,19 @@
           "show_medical_disclaimer"
         ],
         "title": "CalendarOut"
+      },
+      "CheckoutOut": {
+        "properties": {
+          "checkout_url": {
+            "type": "string",
+            "title": "Checkout Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checkout_url"
+        ],
+        "title": "CheckoutOut"
       },
       "ConsentIn": {
         "properties": {
@@ -1534,6 +2021,44 @@
         "title": "DailyLogSummary",
         "description": "Versão leve para listas e calendário."
       },
+      "EntitlementsOut": {
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "plus"
+            ],
+            "title": "Plan"
+          },
+          "full_reports": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Full Reports"
+          },
+          "advanced_insights": {
+            "type": "boolean",
+            "title": "Advanced Insights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan",
+          "full_reports",
+          "advanced_insights"
+        ],
+        "title": "EntitlementsOut",
+        "description": "Única fonte de verdade de acesso pago. O front nunca decide \"na mão\"."
+      },
       "FertilityPredictionOut": {
         "properties": {
           "next_period_start": {
@@ -1600,6 +2125,159 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "InsightsOut": {
+        "properties": {
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "days_logged": {
+            "type": "integer",
+            "title": "Days Logged"
+          },
+          "cycle": {
+            "$ref": "#/components/schemas/CycleStatsOut"
+          },
+          "days_with_pain": {
+            "type": "integer",
+            "title": "Days With Pain"
+          },
+          "average_pain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Pain"
+          },
+          "max_pain": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Pain"
+          },
+          "pain_by_location": {
+            "items": {
+              "$ref": "#/components/schemas/LabeledCount"
+            },
+            "type": "array",
+            "title": "Pain By Location"
+          },
+          "pain_curve": {
+            "items": {
+              "$ref": "#/components/schemas/PainPoint"
+            },
+            "type": "array",
+            "title": "Pain Curve"
+          },
+          "symptoms": {
+            "items": {
+              "$ref": "#/components/schemas/SymptomInsight"
+            },
+            "type": "array",
+            "title": "Symptoms"
+          },
+          "moods": {
+            "items": {
+              "$ref": "#/components/schemas/LabeledCount"
+            },
+            "type": "array",
+            "title": "Moods"
+          },
+          "advanced_available": {
+            "type": "boolean",
+            "title": "Advanced Available"
+          },
+          "pain_by_phase": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhasePain"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain By Phase"
+          },
+          "symptoms_by_phase": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhaseSymptom"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symptoms By Phase"
+          },
+          "show_medical_disclaimer": {
+            "type": "boolean",
+            "title": "Show Medical Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "period_start",
+          "period_end",
+          "days_logged",
+          "cycle",
+          "days_with_pain",
+          "average_pain",
+          "max_pain",
+          "pain_by_location",
+          "pain_curve",
+          "symptoms",
+          "moods",
+          "advanced_available",
+          "pain_by_phase",
+          "symptoms_by_phase",
+          "show_medical_disclaimer"
+        ],
+        "title": "InsightsOut"
+      },
+      "LabeledCount": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "label_pt": {
+            "type": "string",
+            "title": "Label Pt"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "label_pt",
+          "count"
+        ],
+        "title": "LabeledCount"
       },
       "LifeStageChangeOut": {
         "properties": {
@@ -1859,6 +2537,38 @@
         ],
         "title": "MeOut"
       },
+      "NoteLine": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "text"
+        ],
+        "title": "NoteLine"
+      },
+      "OneOffCheckoutIn": {
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "title": "Report Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_id"
+        ],
+        "title": "OneOffCheckoutIn"
+      },
       "PainLocationOut": {
         "properties": {
           "slug": {
@@ -1876,6 +2586,25 @@
           "label_pt"
         ],
         "title": "PainLocationOut"
+      },
+      "PainPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "level": {
+            "type": "integer",
+            "title": "Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "level"
+        ],
+        "title": "PainPoint"
       },
       "PeriodIn": {
         "properties": {
@@ -1914,6 +2643,33 @@
           "start_date"
         ],
         "title": "PeriodIn"
+      },
+      "PeriodLine": {
+        "properties": {
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_date",
+          "end_date"
+        ],
+        "title": "PeriodLine"
       },
       "PeriodOut": {
         "properties": {
@@ -1970,6 +2726,80 @@
           "cycle_day"
         ],
         "title": "PhaseOut"
+      },
+      "PhasePain": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "average_level": {
+            "type": "number",
+            "title": "Average Level"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phase",
+          "average_level",
+          "days"
+        ],
+        "title": "PhasePain"
+      },
+      "PhaseSymptom": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "title": "Phase"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "label_pt": {
+            "type": "string",
+            "title": "Label Pt"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phase",
+          "slug",
+          "label_pt",
+          "days"
+        ],
+        "title": "PhaseSymptom"
+      },
+      "PlanOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "price_cents": {
+            "type": "integer",
+            "title": "Price Cents"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "price_cents",
+          "active"
+        ],
+        "title": "PlanOut"
       },
       "PredictionOut": {
         "properties": {
@@ -2161,6 +2991,361 @@
         ],
         "title": "ProfileOut"
       },
+      "ReportContentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "full"
+            ],
+            "title": "Kind"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "life_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Life Stage"
+          },
+          "contraception": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contraception"
+          },
+          "days_logged": {
+            "type": "integer",
+            "title": "Days Logged"
+          },
+          "cycle_length_days": {
+            "type": "integer",
+            "title": "Cycle Length Days"
+          },
+          "cycle_regular": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cycle Regular"
+          },
+          "cycle_confidence": {
+            "type": "string",
+            "title": "Cycle Confidence"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/PeriodLine"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "top_symptoms": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Top Symptoms"
+          },
+          "days_with_pain": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Days With Pain"
+          },
+          "average_pain": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Pain"
+          },
+          "max_pain": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Pain"
+          },
+          "pain_curve": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PainPoint"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain Curve"
+          },
+          "pain_by_location": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LabeledCount"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain By Location"
+          },
+          "pain_by_phase": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhasePain"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain By Phase"
+          },
+          "symptoms": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SymptomInsight"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symptoms"
+          },
+          "symptoms_by_phase": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/PhaseSymptom"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symptoms By Phase"
+          },
+          "medications": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/LabeledCount"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Medications"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/NoteLine"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
+          },
+          "medical_disclaimer": {
+            "type": "string",
+            "title": "Medical Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "display_name",
+          "period_start",
+          "period_end",
+          "life_stage",
+          "contraception",
+          "days_logged",
+          "cycle_length_days",
+          "cycle_regular",
+          "cycle_confidence",
+          "periods",
+          "top_symptoms",
+          "medical_disclaimer"
+        ],
+        "title": "ReportContentOut",
+        "description": "Conteúdo montado sob demanda: nada disso fica guardado no banco."
+      },
+      "ReportIn": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "full"
+            ],
+            "title": "Kind",
+            "default": "basic"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "include_notes": {
+            "type": "boolean",
+            "title": "Include Notes",
+            "default": false
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "period_start",
+          "period_end"
+        ],
+        "title": "ReportIn"
+      },
+      "ReportSummaryOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "full"
+            ],
+            "title": "Kind"
+          },
+          "period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Period Start"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "access": {
+            "type": "string",
+            "title": "Access"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "period_start",
+          "period_end",
+          "access",
+          "status",
+          "created_at"
+        ],
+        "title": "ReportSummaryOut"
+      },
       "SessionOut": {
         "properties": {
           "ok": {
@@ -2213,6 +3398,79 @@
           "display_name"
         ],
         "title": "SignUpIn"
+      },
+      "SubscriptionOut": {
+        "properties": {
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "current_period_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Period End"
+          },
+          "plan_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plan Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "current_period_end",
+          "plan_code"
+        ],
+        "title": "SubscriptionOut"
+      },
+      "SymptomInsight": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "label_pt": {
+            "type": "string",
+            "title": "Label Pt"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "average_intensity": {
+            "type": "number",
+            "title": "Average Intensity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "label_pt",
+          "days",
+          "average_intensity"
+        ],
+        "title": "SymptomInsight"
       },
       "SymptomOut": {
         "properties": {
@@ -2395,6 +3653,58 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WebhookIn": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "provider_ref": {
+            "type": "string",
+            "title": "Provider Ref"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents",
+            "default": 0
+          },
+          "report_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "provider_ref",
+          "user_id"
+        ],
+        "title": "WebhookIn"
+      },
+      "WebhookOut": {
+        "properties": {
+          "processed": {
+            "type": "boolean",
+            "title": "Processed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "processed"
+        ],
+        "title": "WebhookOut"
       }
     }
   }

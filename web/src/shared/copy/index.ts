@@ -5,4 +5,11 @@ export { landingCopy } from './landing'
 export { legal } from './legal'
 export { onboardingCopy } from './onboarding'
 export { profileCopy } from './profile'
-export { calendarCopy, dailyLogCopy, todayCopy } from './tracking'
+export {
+  billingCopy,
+  calendarCopy,
+  dailyLogCopy,
+  insightsCopy,
+  reportsCopy,
+  todayCopy,
+} from './tracking'

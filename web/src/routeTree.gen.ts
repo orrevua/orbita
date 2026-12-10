@@ -30,6 +30,8 @@ import { Route as onboardingOnboardingContracepcaoRouteImport } from './routes/(
 import { Route as onboardingOnboardingEtapaRouteImport } from './routes/(onboarding)/onboarding/etapa'
 import { Route as onboardingOnboardingModulosRouteImport } from './routes/(onboarding)/onboarding/modulos'
 import { Route as appAppRegistroDateRouteImport } from './routes/(app)/_app/registro.$date'
+import { Route as appAppRelatoriosIndexRouteImport } from './routes/(app)/_app/relatorios.index'
+import { Route as appAppRelatoriosIdRouteImport } from './routes/(app)/_app/relatorios.$id'
 
 const adminAdminRoute = adminAdminRouteImport.update({
   id: '/(admin)/admin',
@@ -140,6 +142,16 @@ const appAppRegistroDateRoute = appAppRegistroDateRouteImport.update({
   path: '/registro/$date',
   getParentRoute: () => appAppRoute,
 } as any)
+const appAppRelatoriosIndexRoute = appAppRelatoriosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => appAppRelatoriosRoute,
+} as any)
+const appAppRelatoriosIdRoute = appAppRelatoriosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => appAppRelatoriosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof adminAdminRoute
@@ -155,13 +167,15 @@ export interface FileRoutesByFullPath {
   '/hoje': typeof appAppHojeRoute
   '/insights': typeof appAppInsightsRoute
   '/plano': typeof appAppPlanoRoute
-  '/relatorios': typeof appAppRelatoriosRoute
+  '/relatorios': typeof appAppRelatoriosRouteWithChildren
   '/onboarding/condicoes': typeof onboardingOnboardingCondicoesRoute
   '/onboarding/contracepcao': typeof onboardingOnboardingContracepcaoRoute
   '/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/onboarding/': typeof onboardingOnboardingIndexRoute
   '/registro/$date': typeof appAppRegistroDateRoute
+  '/relatorios/$id': typeof appAppRelatoriosIdRoute
+  '/relatorios/': typeof appAppRelatoriosIndexRoute
 }
 export interface FileRoutesByTo {
   '/admin': typeof adminAdminRoute
@@ -176,13 +190,14 @@ export interface FileRoutesByTo {
   '/hoje': typeof appAppHojeRoute
   '/insights': typeof appAppInsightsRoute
   '/plano': typeof appAppPlanoRoute
-  '/relatorios': typeof appAppRelatoriosRoute
   '/onboarding/condicoes': typeof onboardingOnboardingCondicoesRoute
   '/onboarding/contracepcao': typeof onboardingOnboardingContracepcaoRoute
   '/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/onboarding': typeof onboardingOnboardingIndexRoute
   '/registro/$date': typeof appAppRegistroDateRoute
+  '/relatorios/$id': typeof appAppRelatoriosIdRoute
+  '/relatorios': typeof appAppRelatoriosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -200,13 +215,15 @@ export interface FileRoutesById {
   '/(app)/_app/hoje': typeof appAppHojeRoute
   '/(app)/_app/insights': typeof appAppInsightsRoute
   '/(app)/_app/plano': typeof appAppPlanoRoute
-  '/(app)/_app/relatorios': typeof appAppRelatoriosRoute
+  '/(app)/_app/relatorios': typeof appAppRelatoriosRouteWithChildren
   '/(onboarding)/onboarding/condicoes': typeof onboardingOnboardingCondicoesRoute
   '/(onboarding)/onboarding/contracepcao': typeof onboardingOnboardingContracepcaoRoute
   '/(onboarding)/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/(onboarding)/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/(onboarding)/onboarding/': typeof onboardingOnboardingIndexRoute
   '/(app)/_app/registro/$date': typeof appAppRegistroDateRoute
+  '/(app)/_app/relatorios/$id': typeof appAppRelatoriosIdRoute
+  '/(app)/_app/relatorios/': typeof appAppRelatoriosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -231,6 +248,8 @@ export interface FileRouteTypes {
     | '/onboarding/modulos'
     | '/onboarding/'
     | '/registro/$date'
+    | '/relatorios/$id'
+    | '/relatorios/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
@@ -245,13 +264,14 @@ export interface FileRouteTypes {
     | '/hoje'
     | '/insights'
     | '/plano'
-    | '/relatorios'
     | '/onboarding/condicoes'
     | '/onboarding/contracepcao'
     | '/onboarding/etapa'
     | '/onboarding/modulos'
     | '/onboarding'
     | '/registro/$date'
+    | '/relatorios/$id'
+    | '/relatorios'
   id:
     | '__root__'
     | '/(admin)/admin'
@@ -275,6 +295,8 @@ export interface FileRouteTypes {
     | '/(onboarding)/onboarding/modulos'
     | '/(onboarding)/onboarding/'
     | '/(app)/_app/registro/$date'
+    | '/(app)/_app/relatorios/$id'
+    | '/(app)/_app/relatorios/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -438,8 +460,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof appAppRegistroDateRouteImport
       parentRoute: typeof appAppRoute
     }
+    '/(app)/_app/relatorios/': {
+      id: '/(app)/_app/relatorios/'
+      path: '/'
+      fullPath: '/relatorios/'
+      preLoaderRoute: typeof appAppRelatoriosIndexRouteImport
+      parentRoute: typeof appAppRelatoriosRoute
+    }
+    '/(app)/_app/relatorios/$id': {
+      id: '/(app)/_app/relatorios/$id'
+      path: '/$id'
+      fullPath: '/relatorios/$id'
+      preLoaderRoute: typeof appAppRelatoriosIdRouteImport
+      parentRoute: typeof appAppRelatoriosRoute
+    }
   }
 }
+
+interface appAppRelatoriosRouteChildren {
+  appAppRelatoriosIdRoute: typeof appAppRelatoriosIdRoute
+  appAppRelatoriosIndexRoute: typeof appAppRelatoriosIndexRoute
+}
+
+const appAppRelatoriosRouteChildren: appAppRelatoriosRouteChildren = {
+  appAppRelatoriosIdRoute: appAppRelatoriosIdRoute,
+  appAppRelatoriosIndexRoute: appAppRelatoriosIndexRoute,
+}
+
+const appAppRelatoriosRouteWithChildren =
+  appAppRelatoriosRoute._addFileChildren(appAppRelatoriosRouteChildren)
 
 interface appAppRouteChildren {
   appAppCalendarioRoute: typeof appAppCalendarioRoute
@@ -447,7 +496,7 @@ interface appAppRouteChildren {
   appAppHojeRoute: typeof appAppHojeRoute
   appAppInsightsRoute: typeof appAppInsightsRoute
   appAppPlanoRoute: typeof appAppPlanoRoute
-  appAppRelatoriosRoute: typeof appAppRelatoriosRoute
+  appAppRelatoriosRoute: typeof appAppRelatoriosRouteWithChildren
   appAppRegistroDateRoute: typeof appAppRegistroDateRoute
 }
 
@@ -457,7 +506,7 @@ const appAppRouteChildren: appAppRouteChildren = {
   appAppHojeRoute: appAppHojeRoute,
   appAppInsightsRoute: appAppInsightsRoute,
   appAppPlanoRoute: appAppPlanoRoute,
-  appAppRelatoriosRoute: appAppRelatoriosRoute,
+  appAppRelatoriosRoute: appAppRelatoriosRouteWithChildren,
   appAppRegistroDateRoute: appAppRegistroDateRoute,
 }
 
