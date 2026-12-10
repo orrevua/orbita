@@ -1,0 +1,46 @@
+/* Tokens do Órbita.
+   TODO(design-tokens): valores extraídos do protótipo
+   (https://orbita-saude-menstrual-hormonal.vercel.app).
+   Trocar pelo `tokens.json` oficial quando a Gabi entregar. */
+
+:root {
+  /* cor */
+  --red: #c1121f;
+  --red-soft: #ffe5d7;
+  --red-tint: #ffe0d3;
+  --coral: #ff6b5b;
+  --cream: #fff6eb;
+  --card: #fffcf7;
+  --line: #e8d9cc;
+  --ink: #49262c;
+  --ink-2: #59514e;
+  --ink-3: #6b5b56;
+  --muted: #73655f;
+  --muted-2: #7a6c66;
+  --olive-bg: #edf0d8;
+  --olive: #4d652d;
+  --green: #6b8f3f;
+  --lilac-bg: #e8ddff;
+  --lilac: #59416d;
+  --lilac-2: #68528b;
+  --peach: #ffe2cf;
+  --toggle-off: #8e7770;
+
+  /* tipografia */
+  --font-title: 'Nunito', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  /* raio */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+  --radius-pill: 999px;
+
+  /* espaçamento e sombra */
+  --space-gutter: 1.25rem;
+  --shadow-card: 0 1px 2px rgb(73 38 44 / 6%);
+
+  /* alvo de toque mínimo (acessibilidade: 44px) */
+  --tap-target: 2.75rem;
+}

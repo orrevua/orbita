@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /$
+Allow: /planos
+Allow: /privacidade
+Allow: /termos
+Disallow: /hoje
+Disallow: /calendario
+Disallow: /registro
+Disallow: /insights
+Disallow: /relatorios
+Disallow: /conta
+Disallow: /admin
+Disallow: /api/
