@@ -1,0 +1,111 @@
+[
+  {
+    "name": "ciclo regular com fertilidade desligada não tem ovulação",
+    "life_stage": "cycling",
+    "contraception": "none",
+    "fertility_enabled": false,
+    "predictions_enabled": false,
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "expected": {
+      "next_period_start": "2026-10-27",
+      "next_period_end": "2026-10-31",
+      "confidence": "low",
+      "ovulation_date": null,
+      "fertile_window_start": null,
+      "fertile_window_end": null
+    }
+  },
+  {
+    "name": "com fertilidade ligada, ovulação é a próxima menstruação menos 14 dias",
+    "life_stage": "cycling",
+    "contraception": "none",
+    "fertility_enabled": true,
+    "predictions_enabled": false,
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "expected": {
+      "next_period_start": "2026-10-27",
+      "next_period_end": "2026-10-31",
+      "confidence": "low",
+      "ovulation_date": "2026-10-13",
+      "fertile_window_start": "2026-10-08",
+      "fertile_window_end": "2026-10-14"
+    }
+  },
+  {
+    "name": "pílula tem sangramento de privação, então prevê",
+    "life_stage": "hormonal_contraception",
+    "contraception": "pill",
+    "fertility_enabled": false,
+    "predictions_enabled": false,
+    "periods": [["2026-09-01", "2026-09-04"], ["2026-09-29", "2026-10-02"]],
+    "expected": {
+      "next_period_start": "2026-10-27",
+      "next_period_end": "2026-10-30",
+      "confidence": "low",
+      "ovulation_date": null,
+      "fertile_window_start": null,
+      "fertile_window_end": null
+    }
+  },
+  {
+    "name": "DIU hormonal não recebe previsão",
+    "life_stage": "hormonal_contraception",
+    "contraception": "iud_hormonal",
+    "fertility_enabled": false,
+    "predictions_enabled": false,
+    "periods": [["2026-09-01", "2026-09-04"], ["2026-09-29", "2026-10-02"]],
+    "expected": null
+  },
+  {
+    "name": "implante não recebe previsão",
+    "life_stage": "hormonal_contraception",
+    "contraception": "implant",
+    "fertility_enabled": true,
+    "predictions_enabled": true,
+    "periods": [["2026-09-01", "2026-09-04"]],
+    "expected": null
+  },
+  {
+    "name": "pós-menopausa não recebe previsão",
+    "life_stage": "menopause",
+    "contraception": "none",
+    "fertility_enabled": false,
+    "predictions_enabled": true,
+    "periods": [["2025-01-01", "2025-01-05"]],
+    "expected": null
+  },
+  {
+    "name": "outra situação só prevê se a pessoa ativar",
+    "life_stage": "other",
+    "contraception": "none",
+    "fertility_enabled": false,
+    "predictions_enabled": false,
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "expected": null
+  },
+  {
+    "name": "outra situação com previsões ativadas",
+    "life_stage": "other",
+    "contraception": "none",
+    "fertility_enabled": false,
+    "predictions_enabled": true,
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "expected": {
+      "next_period_start": "2026-10-27",
+      "next_period_end": "2026-10-31",
+      "confidence": "low",
+      "ovulation_date": null,
+      "fertile_window_start": null,
+      "fertile_window_end": null
+    }
+  },
+  {
+    "name": "sem nenhum período registrado não há previsão",
+    "life_stage": "cycling",
+    "contraception": "none",
+    "fertility_enabled": true,
+    "predictions_enabled": true,
+    "periods": [],
+    "expected": null
+  }
+]

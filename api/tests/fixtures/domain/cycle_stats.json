@@ -1,0 +1,118 @@
+[
+  {
+    "name": "sem histórico usa 28 dias e confiança baixa",
+    "life_stage": "cycling",
+    "periods": [],
+    "expected": {
+      "cycle_length_days": 28,
+      "period_length_days": 5,
+      "completed_cycles": 0,
+      "stdev_days": null,
+      "is_regular": null,
+      "confidence": "low",
+      "out_of_typical_range": false
+    }
+  },
+  {
+    "name": "um ciclo só ainda é confiança baixa",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"]],
+    "expected": {
+      "cycle_length_days": 28,
+      "period_length_days": 5,
+      "completed_cycles": 0,
+      "stdev_days": null,
+      "is_regular": null,
+      "confidence": "low",
+      "out_of_typical_range": false
+    }
+  },
+  {
+    "name": "período em aberto não quebra a média",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", null]],
+    "expected": {
+      "cycle_length_days": 28,
+      "period_length_days": 5,
+      "completed_cycles": 1,
+      "stdev_days": null,
+      "is_regular": null,
+      "confidence": "low",
+      "out_of_typical_range": false
+    }
+  },
+  {
+    "name": "três ciclos regulares dão confiança alta",
+    "life_stage": "cycling",
+    "periods": [
+      ["2026-08-04", "2026-08-08"],
+      ["2026-09-01", "2026-09-05"],
+      ["2026-09-29", "2026-10-03"],
+      ["2026-10-27", "2026-10-31"]
+    ],
+    "expected": {
+      "cycle_length_days": 28,
+      "period_length_days": 5,
+      "completed_cycles": 3,
+      "stdev_days": 0.0,
+      "is_regular": true,
+      "confidence": "high",
+      "out_of_typical_range": false
+    }
+  },
+  {
+    "name": "ciclos irregulares derrubam a confiança para média",
+    "life_stage": "cycling",
+    "periods": [
+      ["2026-06-01", "2026-06-05"],
+      ["2026-07-05", "2026-07-09"],
+      ["2026-08-20", "2026-08-24"],
+      ["2026-09-10", "2026-09-14"]
+    ],
+    "expected": {
+      "cycle_length_days": 34,
+      "period_length_days": 5,
+      "completed_cycles": 3,
+      "stdev_days": 10.2,
+      "is_regular": false,
+      "confidence": "medium",
+      "out_of_typical_range": true
+    }
+  },
+  {
+    "name": "perimenopausa com ciclos longos segue com confiança baixa",
+    "life_stage": "perimenopause",
+    "periods": [
+      ["2026-05-01", "2026-05-06"],
+      ["2026-06-20", "2026-06-25"],
+      ["2026-08-15", "2026-08-21"]
+    ],
+    "expected": {
+      "cycle_length_days": 53,
+      "period_length_days": 6,
+      "completed_cycles": 2,
+      "stdev_days": 3.0,
+      "is_regular": true,
+      "confidence": "low",
+      "out_of_typical_range": true
+    }
+  },
+  {
+    "name": "primeiros ciclos sempre com confiança baixa",
+    "life_stage": "first_cycles",
+    "periods": [
+      ["2026-08-04", "2026-08-08"],
+      ["2026-09-01", "2026-09-05"],
+      ["2026-09-29", "2026-10-03"]
+    ],
+    "expected": {
+      "cycle_length_days": 28,
+      "period_length_days": 5,
+      "completed_cycles": 2,
+      "stdev_days": 0.0,
+      "is_regular": true,
+      "confidence": "low",
+      "out_of_typical_range": false
+    }
+  }
+]

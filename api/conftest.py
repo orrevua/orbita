@@ -25,15 +25,31 @@ async def engine() -> AsyncGenerator[AsyncEngine, None]:
         await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
     reset_engine(eng)
+    await _seed_catalogs(eng)
     yield eng
     await eng.dispose()
     reset_engine(None)
 
 
+async def _seed_catalogs(engine: AsyncEngine) -> None:
+    """Os catálogos são seed, não dado de usuária: ficam fora do TRUNCATE."""
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+
+    from orbita.seed import seed_pain_locations, seed_symptoms
+
+    async with async_sessionmaker(engine, expire_on_commit=False)() as db:
+        await seed_symptoms(db)
+        await seed_pain_locations(db)
+        await db.commit()
+
+
 @pytest.fixture(autouse=True)
 async def clean_tables(engine: AsyncEngine) -> AsyncGenerator[None, None]:
     yield
-    tables = ", ".join(f'"{t.name}"' for t in reversed(Base.metadata.sorted_tables))
+    catalogs = {"symptoms", "pain_locations"}
+    tables = ", ".join(
+        f'"{t.name}"' for t in reversed(Base.metadata.sorted_tables) if t.name not in catalogs
+    )
     async with engine.begin() as conn:
         await conn.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
 

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "primeiro dia da menstruação é dia 1, fase menstrual",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "day": "2026-09-29",
+    "expected": { "phase": "menstrual", "cycle_day": 1 }
+  },
+  {
+    "name": "meio do ciclo é folicular",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "day": "2026-10-06",
+    "expected": { "phase": "follicular", "cycle_day": 8 }
+  },
+  {
+    "name": "janela de ovulação é fase ovulatória",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "day": "2026-10-12",
+    "expected": { "phase": "ovulatory", "cycle_day": 14 }
+  },
+  {
+    "name": "depois da ovulação é lútea",
+    "life_stage": "cycling",
+    "periods": [["2026-09-01", "2026-09-05"], ["2026-09-29", "2026-10-03"]],
+    "day": "2026-10-20",
+    "expected": { "phase": "luteal", "cycle_day": 22 }
+  },
+  {
+    "name": "sem período anterior não há fase",
+    "life_stage": "cycling",
+    "periods": [["2026-10-10", "2026-10-14"]],
+    "day": "2026-10-01",
+    "expected": null
+  },
+  {
+    "name": "intervalo implausível não vira fase",
+    "life_stage": "cycling",
+    "periods": [["2026-01-01", "2026-01-05"]],
+    "day": "2026-10-01",
+    "expected": null
+  }
+]
