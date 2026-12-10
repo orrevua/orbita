@@ -47,11 +47,23 @@ cd web && pnpm dev
 
 ### PDF do relatório
 
-O PDF é gerado com WeasyPrint, que precisa das libs de render do Pango/Cairo.
-No Linux e no macOS (`brew install pango`) costuma funcionar direto; **no Windows
-é preciso instalar o GTK3 runtime**, senão só essa rota responde 503
-`pdf_indisponivel` — o resto do app continua de pé. Em WSL ou no container do
-`api/Dockerfile` as libs já vêm junto.
+O PDF é gerado com WeasyPrint, que carrega as libs de render do Pango/Cairo
+(`libgobject-2.0-0` e companhia). Sem elas **só essa rota** responde 503
+`pdf_indisponivel`; o resto do app continua de pé.
+
+- **Linux:** `sudo apt install libpango-1.0-0 libpangoft2-1.0-0`
+- **macOS:** `brew install pango`
+- **Windows:** o Python puro não basta — as libs não existem no sistema. O jeito
+  mais simples é rodar a API em container, que já traz tudo:
+
+  ```bash
+  docker compose up --build api     # ou: make dev-api-docker
+  ```
+
+  A API sobe em `localhost:8000` como antes e o `pnpm dev` continua no host.
+  Quem preferir instalar nativo precisa do GTK, pelo MSYS2 — o passo a passo
+  oficial está em
+  <https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows>.
 
 ## Deploy
 
