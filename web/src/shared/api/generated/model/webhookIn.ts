@@ -7,6 +7,12 @@
  */
 import type { WebhookInReportId } from './webhookInReportId'
 
+/**
+ * Evento do gateway, não do navegador.
+
+Esta é a única entrada em que `user_id` vem de fora da sessão, e só é aceita
+depois de conferir a assinatura HMAC do provedor.
+ */
 export interface WebhookIn {
   kind: string
   provider_ref: string

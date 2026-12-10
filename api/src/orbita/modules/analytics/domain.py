@@ -1,4 +1,8 @@
-"""Nomes de evento permitidos. Lista fechada para não vazar dado de saúde."""
+"""Nomes de evento permitidos. Lista fechada para não vazar dado de saúde.
+
+A exclusão de conta não entra aqui: o evento cairia junto no delete em cascata.
+Ela fica no `audit_log`, que não tem FK para `users`.
+"""
 
 EVENT_NAMES: frozenset[str] = frozenset(
     {
@@ -13,7 +17,6 @@ EVENT_NAMES: frozenset[str] = frozenset(
         "subscription_canceled",
         "one_off_report_purchased",
         "data_exported",
-        "account_deleted",
     }
 )
 

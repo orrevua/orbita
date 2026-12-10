@@ -10,6 +10,7 @@ from orbita.core.crypto import hash_token, new_token
 from orbita.core.db import new_uuid_str
 from orbita.core.errors import Conflict, NotAuthenticated
 from orbita.core.security import hash_password, needs_rehash, verify_password
+from orbita.modules.analytics.service import AnalyticsService
 from orbita.modules.auth.models import User
 from orbita.modules.auth.repository import AuthRepository
 
@@ -48,6 +49,7 @@ class AuthService:
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
         self.repo = AuthRepository(db)
+        self.analytics = AnalyticsService(db)
 
     async def sign_up(
         self,
@@ -73,6 +75,7 @@ class AuthService:
                 birth_year=birth_year,
             )
         )
+        await self.analytics.record(user.id, "account_created")
         token = await self._open_session(user.id, user_agent)
         return _to_current_user(user), token
 

@@ -4026,7 +4026,8 @@
           "provider_ref",
           "user_id"
         ],
-        "title": "WebhookIn"
+        "title": "WebhookIn",
+        "description": "Evento do gateway, não do navegador.\n\nEsta é a única entrada em que `user_id` vem de fora da sessão, e só é aceita\ndepois de conferir a assinatura HMAC do provedor."
       },
       "WebhookOut": {
         "properties": {

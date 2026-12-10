@@ -51,8 +51,11 @@ class ProfileService:
 
     async def update(self, user_id: str, payload: ProfileIn) -> ProfileOut:
         profile = await self.repo.get_or_create(user_id)
+        first_stage = profile.life_stage is None
         if payload.life_stage is not None and payload.life_stage != profile.life_stage:
             await self._change_life_stage(profile, payload.life_stage)
+            if first_stage:
+                await self.analytics.record(user_id, "onboarding_completed")
         if payload.contraception is not None:
             profile.contraception = payload.contraception
         if payload.conditions is not None:

@@ -32,6 +32,8 @@ async def get_current_user(
     user = await AuthService(db).authenticate_session(token)
     if user is None:
         raise NotAuthenticated()
+    # O log de acesso identifica a requisição só por aqui: nunca pelo corpo.
+    request.state.user_id = user.id
     return user
 
 
