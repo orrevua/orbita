@@ -1,0 +1,22 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+dist/
+dev-dist/
+.vite/
+# env
+.env
+.env.local
+# os
+.DS_Store
+# refs originais (imagens grandes entram via git-lfs ou ficam fora do repo)
+docs/refs/*.png
+docs/refs/*.webp
+docs/refs/marca/*
+!docs/refs/marca/.gitkeep

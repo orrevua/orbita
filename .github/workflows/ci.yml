@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  FIELD_ENCRYPTION_KEY: dGVzdC1rZXktbm90LWZvci1wcm9kdWN0aW9uLTMyYnl0ZQ==
+  RESEARCH_SALT: ci-salt
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: orbita
+          POSTGRES_PASSWORD: orbita
+          POSTGRES_DB: orbita_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U orbita" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://orbita:orbita@localhost:5432/orbita_test
+      DATABASE_URL: postgresql+asyncpg://orbita:orbita@localhost:5432/orbita_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras
+        working-directory: api
+      - run: uv run ruff check .
+        working-directory: api
+      - run: uv run ruff format --check .
+        working-directory: api
+      - run: uv run mypy src
+        working-directory: api
+      - run: uv run pytest -q
+        working-directory: api
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: pnpm lint
+        working-directory: web
+      - run: pnpm typecheck
+        working-directory: web
+      - run: pnpm test -- --run
+        working-directory: web
+      - run: pnpm build
+        working-directory: web
+
+  generated-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: uv sync --all-extras
+        working-directory: api
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+      - run: make gen-api
+      - name: client gerado precisa estar em dia
+        run: git diff --exit-code -- web/src/shared/api/generated api/openapi.json
