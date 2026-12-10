@@ -55,6 +55,10 @@ class AuthRepository:
     async def delete_sessions_of_user(self, user_id: str) -> None:
         await self.db.execute(delete(Session).where(Session.user_id == user_id))
 
+    async def delete_user(self, user_id: str) -> None:
+        """Hard delete. As demais tabelas caem por ON DELETE CASCADE."""
+        await self.db.execute(delete(User).where(User.id == user_id))
+
     async def touch_last_active(self, user_id: str) -> None:
         await self.db.execute(
             update(User).where(User.id == user_id).values(last_active_at=datetime.now(UTC))

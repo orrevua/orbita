@@ -106,6 +106,10 @@ class AuthService:
     async def revoke_all_sessions(self, user_id: str) -> None:
         await self.repo.delete_sessions_of_user(user_id)
 
+    async def delete_user(self, user_id: str) -> None:
+        """Hard delete em cascata. Usado só pelo módulo privacy."""
+        await self.repo.delete_user(user_id)
+
     async def get_user(self, user_id: str) -> CurrentUser | None:
         user = await self.repo.get_user(user_id)
         return _to_current_user(user) if user else None

@@ -153,6 +153,42 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "privacy"
+        ],
+        "summary": "Delete My Account",
+        "operationId": "deleteMyAccount",
+        "parameters": [
+          {
+            "name": "confirm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Confirmação explícita da exclusão.",
+              "default": false,
+              "title": "Confirm"
+            },
+            "description": "Confirmação explícita da exclusão."
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/api/v1/me/consents": {
@@ -1345,6 +1381,67 @@
           }
         }
       }
+    },
+    "/api/v1/me/export": {
+      "get": {
+        "tags": [
+          "privacy"
+        ],
+        "summary": "Export My Data",
+        "operationId": "exportMyData",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/metrics": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Metrics",
+        "operationId": "getAdminMetrics",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/research-export.csv": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Research Export",
+        "operationId": "getResearchExport",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2059,6 +2156,97 @@
         "title": "EntitlementsOut",
         "description": "Única fonte de verdade de acesso pago. O front nunca decide \"na mão\"."
       },
+      "ExportOut": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "account": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Account"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "life_stage_history": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Life Stage History"
+          },
+          "consents": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Consents"
+          },
+          "daily_logs": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Daily Logs"
+          },
+          "periods": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Periods"
+          },
+          "reports": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Reports"
+          },
+          "subscription": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subscription"
+          }
+        },
+        "type": "object",
+        "required": [
+          "generated_at",
+          "account",
+          "profile",
+          "life_stage_history",
+          "consents",
+          "daily_logs",
+          "periods",
+          "reports",
+          "subscription"
+        ],
+        "title": "ExportOut",
+        "description": "Export completo da conta, em JSON. Tudo que o app guarda sobre você."
+      },
       "FertilityPredictionOut": {
         "properties": {
           "next_period_start": {
@@ -2536,6 +2724,123 @@
           "consent_required"
         ],
         "title": "MeOut"
+      },
+      "MetricsOut": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "users_total": {
+            "type": "integer",
+            "title": "Users Total"
+          },
+          "retention": {
+            "items": {
+              "$ref": "#/components/schemas/RetentionOut"
+            },
+            "type": "array",
+            "title": "Retention"
+          },
+          "stage_changers_total": {
+            "type": "integer",
+            "title": "Stage Changers Total"
+          },
+          "stage_changers_still_active_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stage Changers Still Active Percent"
+          },
+          "without_fertility_total": {
+            "type": "integer",
+            "title": "Without Fertility Total"
+          },
+          "without_fertility_active_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Without Fertility Active Percent"
+          },
+          "reports_by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Reports By Kind"
+          },
+          "reports_by_access": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Reports By Access"
+          },
+          "subscription_conversion_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subscription Conversion Percent"
+          },
+          "one_off_conversion_percent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Off Conversion Percent"
+          },
+          "by_life_stage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Life Stage"
+          },
+          "by_contraception": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Contraception"
+          }
+        },
+        "type": "object",
+        "required": [
+          "generated_at",
+          "users_total",
+          "retention",
+          "stage_changers_total",
+          "stage_changers_still_active_percent",
+          "without_fertility_total",
+          "without_fertility_active_percent",
+          "reports_by_kind",
+          "reports_by_access",
+          "subscription_conversion_percent",
+          "one_off_conversion_percent",
+          "by_life_stage",
+          "by_contraception"
+        ],
+        "title": "MetricsOut",
+        "description": "Seção 1.5 da arquitetura. Tudo agregado, com grupos pequenos suprimidos."
       },
       "NoteLine": {
         "properties": {
@@ -3345,6 +3650,36 @@
           "created_at"
         ],
         "title": "ReportSummaryOut"
+      },
+      "RetentionOut": {
+        "properties": {
+          "window_days": {
+            "type": "integer",
+            "title": "Window Days"
+          },
+          "cohort_size": {
+            "type": "integer",
+            "title": "Cohort Size"
+          },
+          "percent_active": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent Active"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window_days",
+          "cohort_size",
+          "percent_active"
+        ],
+        "title": "RetentionOut"
       },
       "SessionOut": {
         "properties": {
