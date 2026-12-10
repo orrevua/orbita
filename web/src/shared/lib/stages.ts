@@ -1,9 +1,6 @@
 import { onboardingCopy } from '@/shared/copy'
 import type { ChoiceOption } from '@/shared/ui'
-import type {
-  ProfileInContraception,
-  ProfileOutLifeStage,
-} from '@/shared/api/generated/model'
+import type { ProfileInContraception, ProfileOutLifeStage } from '@/shared/api/generated/model'
 
 export type LifeStage = NonNullable<ProfileOutLifeStage>
 export type Contraception = NonNullable<ProfileInContraception>
@@ -38,11 +35,12 @@ export const CONTRACEPTION_ORDER = [
   'other',
 ] as const satisfies readonly Contraception[]
 
-export const contraceptionOptions: readonly ChoiceOption<Contraception>[] =
-  CONTRACEPTION_ORDER.map((value) => ({
+export const contraceptionOptions: readonly ChoiceOption<Contraception>[] = CONTRACEPTION_ORDER.map(
+  (value) => ({
     value,
     label: onboardingCopy.contraceptions[value],
-  }))
+  }),
+)
 
 /** TODO(open-question): lista final de condições a validar com a Gabi. */
 export const CONDITION_ORDER = [

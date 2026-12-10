@@ -375,10 +375,624 @@
           }
         }
       }
+    },
+    "/api/v1/catalog/symptoms": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "List Symptoms",
+        "operationId": "listSymptoms",
+        "parameters": [
+          {
+            "name": "life_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Life Stage"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SymptomOut"
+                  },
+                  "title": "Response Listsymptoms"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/pain-locations": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "List Pain Locations",
+        "operationId": "listPainLocations",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PainLocationOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listpainlocations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/symptoms": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "List Symptoms For My Life Stage",
+        "description": "Catálogo já filtrado pela etapa de quem está logada.",
+        "operationId": "listSymptomsForMyLifeStage",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SymptomOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listsymptomsformylifestage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/daily-logs": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "List Daily Log Summaries",
+        "operationId": "listDailyLogSummaries",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DailyLogSummary"
+                  },
+                  "title": "Response Listdailylogsummaries"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/daily-logs/{day}": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "Get Daily Log",
+        "operationId": "getDailyLog",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyLogOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "Save Daily Log",
+        "operationId": "saveDailyLog",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DailyLogIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DailyLogOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/periods": {
+      "get": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "List Periods",
+        "operationId": "listPeriods",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PeriodOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listperiods"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "Create Period",
+        "operationId": "createPeriod",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/periods/{period_id}": {
+      "put": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "Update Period",
+        "operationId": "updatePeriod",
+        "parameters": [
+          {
+            "name": "period_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Period Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PeriodIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeriodOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "tracking"
+        ],
+        "summary": "Delete Period",
+        "operationId": "deletePeriod",
+        "parameters": [
+          {
+            "name": "period_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Period Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/today": {
+      "get": {
+        "tags": [
+          "cycles"
+        ],
+        "summary": "Get Today",
+        "operationId": "getToday",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TodayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/calendar": {
+      "get": {
+        "tags": [
+          "cycles"
+        ],
+        "summary": "Get Calendar",
+        "operationId": "getCalendar",
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CalendarDayOut": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "in_period": {
+            "type": "boolean",
+            "title": "In Period"
+          },
+          "predicted_period": {
+            "type": "boolean",
+            "title": "Predicted Period"
+          },
+          "has_log": {
+            "type": "boolean",
+            "title": "Has Log"
+          },
+          "bleeding": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bleeding"
+          },
+          "pain_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain Level"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "menstrual",
+                  "follicular",
+                  "ovulatory",
+                  "luteal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phase"
+          },
+          "fertile": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fertile"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "in_period",
+          "predicted_period",
+          "has_log",
+          "bleeding",
+          "pain_level",
+          "phase"
+        ],
+        "title": "CalendarDayOut"
+      },
+      "CalendarOut": {
+        "properties": {
+          "month": {
+            "type": "string",
+            "title": "Month"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarDayOut"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "shows_phases": {
+            "type": "boolean",
+            "title": "Shows Phases"
+          },
+          "shows_fertility": {
+            "type": "boolean",
+            "title": "Shows Fertility"
+          },
+          "show_medical_disclaimer": {
+            "type": "boolean",
+            "title": "Show Medical Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "days",
+          "shows_phases",
+          "shows_fertility",
+          "show_medical_disclaimer"
+        ],
+        "title": "CalendarOut"
+      },
       "ConsentIn": {
         "properties": {
           "purpose": {
@@ -483,6 +1097,496 @@
         ],
         "title": "ConsentsIn",
         "description": "Onboarding envia as duas finalidades de uma vez."
+      },
+      "CycleStatsOut": {
+        "properties": {
+          "cycle_length_days": {
+            "type": "integer",
+            "title": "Cycle Length Days"
+          },
+          "period_length_days": {
+            "type": "integer",
+            "title": "Period Length Days"
+          },
+          "completed_cycles": {
+            "type": "integer",
+            "title": "Completed Cycles"
+          },
+          "stdev_days": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stdev Days"
+          },
+          "is_regular": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Regular"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence"
+          },
+          "out_of_typical_range": {
+            "type": "boolean",
+            "title": "Out Of Typical Range"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cycle_length_days",
+          "period_length_days",
+          "completed_cycles",
+          "stdev_days",
+          "is_regular",
+          "confidence",
+          "out_of_typical_range"
+        ],
+        "title": "CycleStatsOut"
+      },
+      "DailyLogIn": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "bleeding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "spotting",
+                  "light",
+                  "medium",
+                  "heavy"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bleeding"
+          },
+          "pain_level": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain Level"
+          },
+          "pain_locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Pain Locations"
+          },
+          "symptoms": {
+            "items": {
+              "$ref": "#/components/schemas/LoggedSymptom"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Symptoms"
+          },
+          "medications": {
+            "items": {
+              "$ref": "#/components/schemas/LoggedMedication"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Medications"
+          },
+          "mood": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "calma",
+                  "animada",
+                  "irritada",
+                  "triste",
+                  "ansiosa",
+                  "oscilante"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mood"
+          },
+          "energy": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy"
+          },
+          "libido": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Libido"
+          },
+          "sleep_hours": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 24.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Hours"
+          },
+          "sleep_quality": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Quality"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "title": "DailyLogIn",
+        "description": "Upsert do dia. O cliente pode mandar o `id` (UUID v7) para criar offline."
+      },
+      "DailyLogOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "bleeding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "spotting",
+                  "light",
+                  "medium",
+                  "heavy"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bleeding"
+          },
+          "pain_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain Level"
+          },
+          "pain_locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Pain Locations"
+          },
+          "symptoms": {
+            "items": {
+              "$ref": "#/components/schemas/LoggedSymptom"
+            },
+            "type": "array",
+            "title": "Symptoms"
+          },
+          "medications": {
+            "items": {
+              "$ref": "#/components/schemas/LoggedMedication"
+            },
+            "type": "array",
+            "title": "Medications"
+          },
+          "mood": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "calma",
+                  "animada",
+                  "irritada",
+                  "triste",
+                  "ansiosa",
+                  "oscilante"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mood"
+          },
+          "energy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy"
+          },
+          "libido": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Libido"
+          },
+          "sleep_hours": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Hours"
+          },
+          "sleep_quality": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sleep Quality"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "bleeding",
+          "pain_level",
+          "pain_locations",
+          "symptoms",
+          "medications",
+          "mood",
+          "energy",
+          "libido",
+          "sleep_hours",
+          "sleep_quality",
+          "notes"
+        ],
+        "title": "DailyLogOut"
+      },
+      "DailyLogSummary": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "bleeding": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "spotting",
+                  "light",
+                  "medium",
+                  "heavy"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bleeding"
+          },
+          "pain_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pain Level"
+          },
+          "energy": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Energy"
+          },
+          "symptom_count": {
+            "type": "integer",
+            "title": "Symptom Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "bleeding",
+          "pain_level",
+          "energy",
+          "symptom_count"
+        ],
+        "title": "DailyLogSummary",
+        "description": "Versão leve para listas e calendário."
+      },
+      "FertilityPredictionOut": {
+        "properties": {
+          "next_period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Period Start"
+          },
+          "next_period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Period End"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence"
+          },
+          "ovulation_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Ovulation Date"
+          },
+          "ovulation_margin_days": {
+            "type": "integer",
+            "title": "Ovulation Margin Days"
+          },
+          "fertile_window_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Fertile Window Start"
+          },
+          "fertile_window_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Fertile Window End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "next_period_start",
+          "next_period_end",
+          "confidence",
+          "ovulation_date",
+          "ovulation_margin_days",
+          "fertile_window_start",
+          "fertile_window_end"
+        ],
+        "title": "FertilityPredictionOut",
+        "description": "Só existe com `fertility_enabled`: os campos nem chegam ao cliente sem isso."
       },
       "HTTPValidationError": {
         "properties": {
@@ -625,6 +1729,53 @@
         ],
         "title": "LifeStageIn"
       },
+      "LoggedMedication": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "LoggedMedication"
+      },
+      "LoggedSymptom": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "intensity": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Intensity",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug"
+        ],
+        "title": "LoggedSymptom"
+      },
       "LoginIn": {
         "properties": {
           "email": {
@@ -707,6 +1858,149 @@
           "consent_required"
         ],
         "title": "MeOut"
+      },
+      "PainLocationOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "label_pt": {
+            "type": "string",
+            "title": "Label Pt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "label_pt"
+        ],
+        "title": "PainLocationOut"
+      },
+      "PeriodIn": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 36
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_date"
+        ],
+        "title": "PeriodIn"
+      },
+      "PeriodOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "start_date",
+          "end_date"
+        ],
+        "title": "PeriodOut"
+      },
+      "PhaseOut": {
+        "properties": {
+          "phase": {
+            "type": "string",
+            "enum": [
+              "menstrual",
+              "follicular",
+              "ovulatory",
+              "luteal"
+            ],
+            "title": "Phase"
+          },
+          "cycle_day": {
+            "type": "integer",
+            "title": "Cycle Day"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phase",
+          "cycle_day"
+        ],
+        "title": "PhaseOut"
+      },
+      "PredictionOut": {
+        "properties": {
+          "next_period_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Period Start"
+          },
+          "next_period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Next Period End"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "next_period_start",
+          "next_period_end",
+          "confidence"
+        ],
+        "title": "PredictionOut",
+        "description": "Previsão sem fertilidade. Com o módulo desligado é esta que vai na resposta."
       },
       "ProfileIn": {
         "properties": {
@@ -919,6 +2213,148 @@
           "display_name"
         ],
         "title": "SignUpIn"
+      },
+      "SymptomOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "label_pt": {
+            "type": "string",
+            "title": "Label Pt"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "life_stages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Life Stages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "label_pt",
+          "category",
+          "life_stages"
+        ],
+        "title": "SymptomOut"
+      },
+      "TodayOut": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "life_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Life Stage"
+          },
+          "focus": {
+            "type": "string",
+            "title": "Focus"
+          },
+          "cycle_day": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cycle Day"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PhaseOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CycleStatsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prediction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FertilityPredictionOut"
+              },
+              {
+                "$ref": "#/components/schemas/PredictionOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prediction"
+          },
+          "months_since_last_period": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Months Since Last Period"
+          },
+          "has_log_today": {
+            "type": "boolean",
+            "title": "Has Log Today"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices"
+          },
+          "show_medical_disclaimer": {
+            "type": "boolean",
+            "title": "Show Medical Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "life_stage",
+          "focus",
+          "cycle_day",
+          "phase",
+          "stats",
+          "prediction",
+          "months_since_last_period",
+          "has_log_today",
+          "notices",
+          "show_medical_disclaimer"
+        ],
+        "title": "TodayOut",
+        "description": "Tela \"Hoje\", já adaptada à etapa da vida."
       },
       "ValidationError": {
         "properties": {

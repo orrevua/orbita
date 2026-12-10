@@ -11,7 +11,10 @@ export const profileCopy = {
   historyTitle: 'Suas etapas até aqui',
   historyEmpty: 'Assim que você escolher uma etapa, ela aparece aqui.',
   modulesSection: { title: 'Módulos', description: 'Ative só o que fizer sentido agora.' },
-  contraceptionSection: { title: 'Método contraceptivo', description: 'Método e uso de hormônios.' },
+  contraceptionSection: {
+    title: 'Método contraceptivo',
+    description: 'Método e uso de hormônios.',
+  },
   conditionsSection: {
     title: 'Saúde e tratamentos',
     description: 'Condições que você acompanha. Fica criptografado.',

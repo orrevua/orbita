@@ -29,6 +29,7 @@ import { Route as onboardingOnboardingCondicoesRouteImport } from './routes/(onb
 import { Route as onboardingOnboardingContracepcaoRouteImport } from './routes/(onboarding)/onboarding/contracepcao'
 import { Route as onboardingOnboardingEtapaRouteImport } from './routes/(onboarding)/onboarding/etapa'
 import { Route as onboardingOnboardingModulosRouteImport } from './routes/(onboarding)/onboarding/modulos'
+import { Route as appAppRegistroDateRouteImport } from './routes/(app)/_app/registro.$date'
 
 const adminAdminRoute = adminAdminRouteImport.update({
   id: '/(admin)/admin',
@@ -134,6 +135,11 @@ const onboardingOnboardingModulosRoute =
     path: '/modulos',
     getParentRoute: () => onboardingOnboardingRoute,
   } as any)
+const appAppRegistroDateRoute = appAppRegistroDateRouteImport.update({
+  id: '/registro/$date',
+  path: '/registro/$date',
+  getParentRoute: () => appAppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/admin': typeof adminAdminRoute
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/onboarding/': typeof onboardingOnboardingIndexRoute
+  '/registro/$date': typeof appAppRegistroDateRoute
 }
 export interface FileRoutesByTo {
   '/admin': typeof adminAdminRoute
@@ -175,6 +182,7 @@ export interface FileRoutesByTo {
   '/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/onboarding': typeof onboardingOnboardingIndexRoute
+  '/registro/$date': typeof appAppRegistroDateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -198,6 +206,7 @@ export interface FileRoutesById {
   '/(onboarding)/onboarding/etapa': typeof onboardingOnboardingEtapaRoute
   '/(onboarding)/onboarding/modulos': typeof onboardingOnboardingModulosRoute
   '/(onboarding)/onboarding/': typeof onboardingOnboardingIndexRoute
+  '/(app)/_app/registro/$date': typeof appAppRegistroDateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,6 +230,7 @@ export interface FileRouteTypes {
     | '/onboarding/etapa'
     | '/onboarding/modulos'
     | '/onboarding/'
+    | '/registro/$date'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/onboarding/etapa'
     | '/onboarding/modulos'
     | '/onboarding'
+    | '/registro/$date'
   id:
     | '__root__'
     | '/(admin)/admin'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/(onboarding)/onboarding/etapa'
     | '/(onboarding)/onboarding/modulos'
     | '/(onboarding)/onboarding/'
+    | '/(app)/_app/registro/$date'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -419,6 +431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof onboardingOnboardingModulosRouteImport
       parentRoute: typeof onboardingOnboardingRoute
     }
+    '/(app)/_app/registro/$date': {
+      id: '/(app)/_app/registro/$date'
+      path: '/registro/$date'
+      fullPath: '/registro/$date'
+      preLoaderRoute: typeof appAppRegistroDateRouteImport
+      parentRoute: typeof appAppRoute
+    }
   }
 }
 
@@ -429,6 +448,7 @@ interface appAppRouteChildren {
   appAppInsightsRoute: typeof appAppInsightsRoute
   appAppPlanoRoute: typeof appAppPlanoRoute
   appAppRelatoriosRoute: typeof appAppRelatoriosRoute
+  appAppRegistroDateRoute: typeof appAppRegistroDateRoute
 }
 
 const appAppRouteChildren: appAppRouteChildren = {
@@ -438,6 +458,7 @@ const appAppRouteChildren: appAppRouteChildren = {
   appAppInsightsRoute: appAppInsightsRoute,
   appAppPlanoRoute: appAppPlanoRoute,
   appAppRelatoriosRoute: appAppRelatoriosRoute,
+  appAppRegistroDateRoute: appAppRegistroDateRoute,
 }
 
 const appAppRouteWithChildren =

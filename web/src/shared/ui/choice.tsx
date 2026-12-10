@@ -31,9 +31,7 @@ export function ChoiceList<T extends string>({
 }: Props<T>) {
   return (
     <fieldset className="flex flex-col gap-3">
-      <legend
-        className={legendHidden ? 'sr-only' : 'mb-1 font-title text-lg font-bold text-ink'}
-      >
+      <legend className={legendHidden ? 'sr-only' : 'mb-1 font-title text-lg font-bold text-ink'}>
         {legend}
       </legend>
       {hint && !legendHidden ? <p className="-mt-1 mb-1 text-sm text-muted">{hint}</p> : null}

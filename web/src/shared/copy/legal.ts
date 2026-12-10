@@ -3,6 +3,7 @@ export const legal = {
   medicalDisclaimer:
     'As previsões são estimativas e não servem como método contraceptivo nem substituem ' +
     'acompanhamento profissional.',
-  privacyPromise: 'Seus dados não são vendidos, não viram anúncio e não são compartilhados com terceiros.',
+  privacyPromise:
+    'Seus dados não são vendidos, não viram anúncio e não são compartilhados com terceiros.',
   termsVersionLabel: 'Versão do termo',
 } as const
