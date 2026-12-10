@@ -88,6 +88,40 @@ class CyclesService:
             show_medical_disclaimer=prediction is not None,
         )
 
+    async def stats_for(self, user_id: str) -> CycleStatsOut:
+        """Estatísticas de ciclo. Usado por insights e relatórios."""
+        profile = await self.profile.get(user_id)
+        spans = await self._spans(user_id)
+        return _stats_out(domain.compute_stats(spans, profile.life_stage or "cycling"))
+
+    async def phases_by_date(self, user_id: str, start: date, end: date) -> dict[date, str]:
+        """Fase do ciclo de cada dia do intervalo, quando a etapa tem fases.
+
+        Existe aqui para que insights e reports não importem o domínio de ciclos
+        direto: entre módulos, só o service é público.
+        """
+        profile = await self.profile.get(user_id)
+        life_stage = profile.life_stage or "cycling"
+        spans = await self._spans(user_id)
+        if not domain.shows_phases(
+            life_stage, profile.predictions_enabled, domain.has_recent_cycles(end, spans)
+        ):
+            return {}
+        stats = domain.compute_stats(spans, life_stage)
+
+        phases: dict[date, str] = {}
+        current = start
+        while current <= end:
+            phase = domain.phase_for(current, spans, stats)
+            if phase is not None:
+                phases[current] = phase.phase
+            current += timedelta(days=1)
+        return phases
+
+    async def _spans(self, user_id: str) -> list[domain.PeriodSpan]:
+        periods = await self.tracking.period_spans(user_id)
+        return [domain.PeriodSpan(p.id, p.start_date, p.end_date) for p in periods]
+
     async def calendar(self, user_id: str, month: str) -> CalendarOut:
         start, end = _month_range(month)
         profile = await self.profile.get(user_id)

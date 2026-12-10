@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Órbita — relatório para consulta</title>
+    <style>
+      @page { size: A4; margin: 18mm 16mm; }
+      body { font-family: "DejaVu Sans", sans-serif; color: #49262c; font-size: 11pt; }
+      h1 { font-size: 18pt; margin: 0 0 2mm; color: #c1121f; }
+      h2 { font-size: 12pt; margin: 6mm 0 2mm; border-bottom: 1px solid #e8d9cc; padding-bottom: 1mm; }
+      p, li { line-height: 1.45; }
+      .meta { color: #73655f; font-size: 10pt; }
+      .grid { display: flex; gap: 6mm; margin: 3mm 0; }
+      .box { flex: 1; border: 1px solid #e8d9cc; border-radius: 3mm; padding: 3mm; }
+      .box strong { display: block; font-size: 16pt; color: #c1121f; }
+      table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+      th, td { text-align: left; padding: 1.5mm 2mm; border-bottom: 1px solid #f0e6dc; }
+      .disclaimer { margin-top: 8mm; padding: 3mm; background: #edf0d8; border-radius: 3mm; font-size: 9.5pt; }
+      .questions { min-height: 25mm; border: 1px dashed #e8d9cc; border-radius: 3mm; padding: 3mm; }
+    </style>
+  </head>
+  <body>
+    <!-- TODO(asset:logo.svg): trocar o texto pelo logo quando chegar em docs/refs/marca/. -->
+    <h1>Órbita</h1>
+    <p class="meta">
+      Relatório para consulta — {{ content.display_name }}<br />
+      Período: {{ content.period_start.strftime('%d/%m/%Y') }} a
+      {{ content.period_end.strftime('%d/%m/%Y') }}<br />
+      Etapa: {{ life_stage_label }} · Método: {{ contraception_label }}
+    </p>
+
+    <h2>Resumo</h2>
+    <div class="grid">
+      <div class="box"><strong>{{ content.days_logged }}</strong> dias com registro</div>
+      <div class="box"><strong>{{ content.cycle_length_days }}</strong> dias de ciclo (média)</div>
+      <div class="box">
+        <strong>{{ regularity_label }}</strong> regularidade ({{ confidence_label }})
+      </div>
+    </div>
+
+    <h2>Menstruações no período</h2>
+    {% if content.periods %}
+      <table>
+        <tr><th>Início</th><th>Fim</th></tr>
+        {% for period in content.periods %}
+          <tr>
+            <td>{{ period.start_date.strftime('%d/%m/%Y') }}</td>
+            <td>{{ period.end_date.strftime('%d/%m/%Y') if period.end_date else '—' }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p class="meta">Nenhuma menstruação registrada no período.</p>
+    {% endif %}
+
+    <h2>Sintomas mais frequentes</h2>
+    {% if content.top_symptoms %}
+      <p>{{ content.top_symptoms | join(', ') }}</p>
+    {% else %}
+      <p class="meta">Nenhum sintoma registrado no período.</p>
+    {% endif %}
+
+    {% if content.kind == 'full' %}
+      <h2>Dor</h2>
+      <p>
+        {{ content.days_with_pain }} dias com dor em {{ content.days_logged }} dias registrados.
+        Média {{ content.average_pain if content.average_pain is not none else '—' }}/10,
+        pico {{ content.max_pain if content.max_pain is not none else '—' }}/10.
+      </p>
+      {% if content.pain_by_location %}
+        <table>
+          <tr><th>Onde dói</th><th>Dias</th></tr>
+          {% for location in content.pain_by_location %}
+            <tr><td>{{ location.label_pt }}</td><td>{{ location.count }}</td></tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+      {% if content.pain_by_phase %}
+        <h2>Dor por fase do ciclo</h2>
+        <table>
+          <tr><th>Fase</th><th>Dor média</th><th>Dias</th></tr>
+          {% for row in content.pain_by_phase %}
+            <tr>
+              <td>{{ phase_labels.get(row.phase, row.phase) }}</td>
+              <td>{{ row.average_level }}/10</td>
+              <td>{{ row.days }}</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+      {% if content.symptoms %}
+        <h2>Sintomas</h2>
+        <table>
+          <tr><th>Sintoma</th><th>Dias</th><th>Intensidade média</th></tr>
+          {% for symptom in content.symptoms %}
+            <tr>
+              <td>{{ symptom.label_pt }}</td>
+              <td>{{ symptom.days }}</td>
+              <td>{{ symptom.average_intensity }}/3</td>
+            </tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+      {% if content.medications %}
+        <h2>Medicações registradas</h2>
+        <table>
+          <tr><th>Medicação</th><th>Dias</th></tr>
+          {% for medication in content.medications %}
+            <tr><td>{{ medication.label_pt }}</td><td>{{ medication.count }}</td></tr>
+          {% endfor %}
+        </table>
+      {% endif %}
+      {% if content.notes %}
+        <h2>Notas</h2>
+        {% for note in content.notes %}
+          <p><strong>{{ note.date.strftime('%d/%m/%Y') }}</strong> — {{ note.text }}</p>
+        {% endfor %}
+      {% endif %}
+      <h2>Perguntas para levar à consulta</h2>
+      <div class="questions">{{ content.questions or '' }}</div>
+    {% endif %}
+
+    <p class="disclaimer">{{ content.medical_disclaimer }}</p>
+  </body>
+</html>
