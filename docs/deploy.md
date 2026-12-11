@@ -1,4 +1,4 @@
-# Deploy — Vercel (front) + Fly.io (API) + Supabase (banco)
+# Deploy — Vercel (front) + Render (API) + Supabase (banco)
 
 > **O Supabase não roda a API.** Ele entrega Postgres gerenciado (e auth, storage,
 > edge functions em Deno). Este backend é FastAPI com WeasyPrint, que precisa de
@@ -20,41 +20,63 @@
 3. A migração `0001` roda `CREATE EXTENSION IF NOT EXISTS citext`. Se o papel não
    tiver permissão, rode antes pelo SQL Editor do painel.
 
-## 2. API (Fly.io)
+## 2. API (Render)
 
-```bash
-cd api
-fly launch --no-deploy          # usa o fly.toml deste diretório
-fly secrets set \
-  DATABASE_URL='postgresql+asyncpg://...' \
-  FIELD_ENCRYPTION_KEY='<make secret>' \
-  RESEARCH_SALT='<aleatório>' \
-  CORS_ORIGINS='https://app.seudominio.com.br' \
-  SESSION_COOKIE_SAMESITE='lax' \
-  PUBLIC_API_URL='https://api.seudominio.com.br' \
-  CHECKOUT_RETURN_URL='https://app.seudominio.com.br/plano' \
-  PAYMENT_PROVIDER='mercadopago' \
-  MERCADOPAGO_ACCESS_TOKEN='<access token de produção>' \
-  PAYMENT_WEBHOOK_SECRET='<chave secreta do webhook do MP>'
-fly deploy
-fly ssh console -C "uv run alembic upgrade head"
-fly ssh console -C "uv run python -m orbita.seed"
-```
+O Supabase não roda este processo; o Render pega o `api/Dockerfile` direto do
+GitHub, sem instalar nada na sua máquina.
+
+1. **New > Web Service** e conecte o repositório.
+2. **Root Directory:** `api` — é assim que ele acha o `Dockerfile`.
+3. **Runtime:** Docker. **Health check path:** `/health`.
+4. Variáveis de ambiente (aba *Environment*):
+
+   | Variável | Valor |
+   | --- | --- |
+   | `ORBITA_ENV` | `production` |
+   | `DATABASE_URL` | a string do Supabase, com `+asyncpg` |
+   | `FIELD_ENCRYPTION_KEY` | gerada com `make secret` |
+   | `RESEARCH_SALT` | qualquer string aleatória longa |
+   | `SESSION_COOKIE_SAMESITE` | `none` sem domínio próprio, `lax` com |
+   | `CORS_ORIGINS` | a URL do front na Vercel |
+   | `PUBLIC_API_URL` | a URL deste serviço no Render |
+   | `CHECKOUT_RETURN_URL` | `<url do front>/plano` |
+   | `PAYMENT_PROVIDER` | `fake` até ter as credenciais do Mercado Pago |
+
+   As três últimas dependem da URL da Vercel, que só existe depois do passo 3:
+   suba a API primeiro, faça a Vercel, e volte para preencher.
+
+5. **Migrações e seed.** O plano gratuito do Render não dá shell, então rode da
+   sua máquina, apontando para o Supabase (a imagem já está construída):
+
+   ```bash
+   docker compose run --rm --no-deps -e DATABASE_URL='<string do supabase>' \
+     api uv run alembic upgrade head
+   docker compose run --rm --no-deps -e DATABASE_URL='<string do supabase>' \
+     api uv run python -m orbita.seed
+   ```
 
 > **A `FIELD_ENCRYPTION_KEY` cifra notas e condições de saúde.** Perder ou trocar
 > essa chave torna esses dados ilegíveis para sempre. Guarde fora do painel.
 
+> O plano gratuito hiberna sem uso: a primeira requisição depois disso leva uns
+> 30 segundos. Para Fly.io (sem hibernar, região de São Paulo) o `api/fly.toml`
+> está pronto: `fly launch --no-deploy`, `fly secrets set ...` com as mesmas
+> variáveis, `fly deploy`.
+
 ## 3. Front (Vercel)
 
 - **Root directory:** `web` (o `vercel.json` já está lá).
-- **Variável de build:** `VITE_API_URL=https://api.seudominio.com.br`. É lida no
-  build, então mudar exige novo deploy.
+- **Variável de build:** `VITE_API_URL` com a URL da API (Render ou domínio
+  próprio). É lida no build, então mudar exige novo deploy.
+- Depois do primeiro deploy, volte no Render e preencha `CORS_ORIGINS`,
+  `PUBLIC_API_URL` e `CHECKOUT_RETURN_URL` com a URL que a Vercel deu.
 
 ## 4. Domínio: o detalhe que quebra o login
 
-O cookie de sessão é `httpOnly` + `SameSite=Lax`. Com o front em
-`orbita.vercel.app` e a API em `orbita.fly.dev` os dois são **sites diferentes**,
-o navegador não manda o cookie, e tudo depois do login responde 401.
+O cookie de sessão é `httpOnly` + `SameSite=Lax` por padrão. Com o front em
+`orbita.vercel.app` e a API em `orbita.onrender.com` os dois são **sites
+diferentes**, o navegador não manda o cookie, e tudo depois do login responde
+401.
 
 Use subdomínios do mesmo domínio: `app.seudominio.com.br` e
 `api.seudominio.com.br`. Aí é same-site e o `Lax` funciona.
