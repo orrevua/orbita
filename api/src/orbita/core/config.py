@@ -30,6 +30,12 @@ class Settings(BaseSettings):
     research_salt: str = Field(default="dev-salt", alias="RESEARCH_SALT")
 
     session_cookie_name: str = Field(default="orbita_session", alias="SESSION_COOKIE_NAME")
+    # `lax` exige front e API no mesmo site (ex.: app. e api. do mesmo domínio).
+    # Em domínios diferentes o navegador não manda o cookie: aí é `none`, que
+    # obriga Secure e deixa a proteção de CSRF por conta do X-Requested-With.
+    session_cookie_samesite: Literal["lax", "none"] = Field(
+        default="lax", alias="SESSION_COOKIE_SAMESITE"
+    )
     session_ttl_days: int = Field(default=30, alias="SESSION_TTL_DAYS")
     cors_origins: str = Field(default="http://localhost:5173", alias="CORS_ORIGINS")
     terms_version: str = Field(default="2026-01-v1", alias="TERMS_VERSION")

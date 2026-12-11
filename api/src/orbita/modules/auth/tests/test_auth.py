@@ -1,5 +1,6 @@
 """Cadastro, login, sessão e isolamento entre usuárias."""
 
+import pytest
 from httpx import AsyncClient
 
 from orbita.core.config import settings
@@ -75,3 +76,30 @@ async def test_password_is_never_returned(client: AsyncClient) -> None:
     )
     assert "senha-forte-123" not in response.text
     assert "password" not in response.json()
+
+
+async def test_session_cookie_is_locked_down(client: AsyncClient) -> None:
+    response = await client.post(
+        "/auth/sign-up",
+        json={"email": "cookie@exemplo.com", "password": "senha-forte-123", "display_name": "Alex"},
+    )
+
+    cookie = response.headers["set-cookie"].lower()
+    assert "httponly" in cookie
+    assert "samesite=lax" in cookie
+
+
+async def test_cross_site_cookie_is_always_secure(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`SameSite=None` sem `Secure` o navegador descarta: nunca pode sair assim."""
+    monkeypatch.setattr(settings, "session_cookie_samesite", "none")
+
+    response = await client.post(
+        "/auth/sign-up",
+        json={"email": "none@exemplo.com", "password": "senha-forte-123", "display_name": "Alex"},
+    )
+
+    cookie = response.headers["set-cookie"].lower()
+    assert "samesite=none" in cookie
+    assert "secure" in cookie
