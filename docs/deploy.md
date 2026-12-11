@@ -30,6 +30,7 @@ fly secrets set \
   FIELD_ENCRYPTION_KEY='<make secret>' \
   RESEARCH_SALT='<aleatório>' \
   CORS_ORIGINS='https://app.seudominio.com.br' \
+  SESSION_COOKIE_SAMESITE='lax' \
   PUBLIC_API_URL='https://api.seudominio.com.br' \
   CHECKOUT_RETURN_URL='https://app.seudominio.com.br/plano' \
   PAYMENT_PROVIDER='mercadopago' \
@@ -58,9 +59,11 @@ o navegador não manda o cookie, e tudo depois do login responde 401.
 Use subdomínios do mesmo domínio: `app.seudominio.com.br` e
 `api.seudominio.com.br`. Aí é same-site e o `Lax` funciona.
 
-A alternativa é `SameSite=None; Secure` em `core/security.py`, que aumenta a
-superfície de CSRF — o header `X-Requested-With` exigido em toda mutação ainda
-protege, mas prefira os subdomínios.
+Sem domínio próprio, use `SESSION_COOKIE_SAMESITE=none` na API. O cookie passa a
+sair com `SameSite=None; Secure` e funciona entre domínios diferentes
+(`*.vercel.app` + o host da API). Em troca, a proteção de CSRF passa a depender
+só do header `X-Requested-With` que a API exige em toda mutação. Funciona, mas
+com domínio próprio e `lax` a defesa é melhor — trate como etapa de teste.
 
 ## 5. Mercado Pago
 
