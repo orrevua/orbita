@@ -102,11 +102,23 @@ export function AppShell({ children }: { children: ReactNode }) {
   )
 }
 
-export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function PageHeader({
+  title,
+  subtitle,
+  art,
+}: {
+  title: string
+  subtitle?: string
+  /** Ilustração decorativa ao lado do título; some no celular, onde o espaço é do conteúdo. */
+  art?: ReactNode
+}) {
   return (
-    <header className="mb-4 flex flex-col gap-1">
-      <h1 className="text-2xl text-ink lg:text-3xl">{title}</h1>
-      {subtitle ? <p className="text-muted">{subtitle}</p> : null}
+    <header className="mb-4 flex items-center justify-between gap-4">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl text-ink lg:text-3xl">{title}</h1>
+        {subtitle ? <p className="text-muted">{subtitle}</p> : null}
+      </div>
+      {art ? <div className="hidden shrink-0 sm:block">{art}</div> : null}
     </header>
   )
 }

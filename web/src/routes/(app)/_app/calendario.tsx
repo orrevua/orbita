@@ -11,15 +11,7 @@ import {
 } from '@/features/calendar'
 import { calendarCopy, common } from '@/shared/copy'
 import { formatMonthYear, today } from '@/shared/lib/dates'
-import {
-  Button,
-  Card,
-  Column,
-  Loading,
-  MedicalDisclaimer,
-  PageColumns,
-  PageHeader,
-} from '@/shared/ui'
+import { Button, Card, Column, Illustration, Loading, MedicalDisclaimer, PageColumns, PageHeader } from '@/shared/ui'
 
 function CalendarRoute() {
   const navigate = useNavigate()
@@ -31,7 +23,9 @@ function CalendarRoute() {
 
   return (
     <>
-      <PageHeader title={calendarCopy.title} subtitle={calendarCopy.subtitle} />
+      <PageHeader title={calendarCopy.title} subtitle={calendarCopy.subtitle}
+        art={<Illustration src="registro.webp" width={224} height={176} className="w-24" />}
+      />
       <PageColumns>
         <Column>
           <Card>

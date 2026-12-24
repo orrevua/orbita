@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { common, legal, onboardingCopy } from '@/shared/copy'
-import { Button, Card, Toggle } from '@/shared/ui'
+import { Button, Card, Illustration, Toggle } from '@/shared/ui'
 import { useSaveProfile } from '../hooks'
 
 /** Fertilidade começa desligada: é uma decisão de produto, não um default técnico. */
@@ -21,6 +21,7 @@ export function ModulesStep({
 
   return (
     <div className="flex flex-col gap-5">
+      <Illustration src="modulos.webp" width={380} height={340} className="mx-auto w-40" />
       <Card className="flex flex-col gap-1">
         <Toggle
           label={onboardingCopy.modules.fertility.label}

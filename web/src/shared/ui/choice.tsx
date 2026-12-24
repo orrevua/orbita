@@ -55,11 +55,14 @@ export function ChoiceList<T extends string>({
             value === option.value ? 'border-primary bg-primary-soft' : 'border-line',
           )}
         >
-          <span className="flex flex-col">
-            <span className="font-bold text-ink">{option.label}</span>
-            {option.description ? (
-              <span className="text-sm text-muted">{option.description}</span>
-            ) : null}
+          <span className="flex items-center gap-3">
+            {option.icon}
+            <span className="flex flex-col">
+              <span className="font-bold text-ink">{option.label}</span>
+              {option.description ? (
+                <span className="text-sm text-muted">{option.description}</span>
+              ) : null}
+            </span>
           </span>
           <input
             type="radio"

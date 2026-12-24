@@ -4,7 +4,7 @@ import { useMe } from '@/features/auth'
 import { TodayPanel, useToday } from '@/features/today'
 import { todayCopy } from '@/shared/copy'
 import { today as todayDate } from '@/shared/lib/dates'
-import { Button, ErrorMessage, Loading, PageHeader } from '@/shared/ui'
+import { Button, ErrorMessage, Illustration, Loading, PageHeader } from '@/shared/ui'
 
 function TodayRoute() {
   const me = useMe()
@@ -12,7 +12,9 @@ function TodayRoute() {
 
   return (
     <>
-      <PageHeader title={todayCopy.greeting} subtitle={me.data?.display_name} />
+      <PageHeader title={todayCopy.greeting} subtitle={me.data?.display_name}
+        art={<Illustration src="inicio.webp" width={248} height={192} className="w-24" />}
+      />
       {isPending ? <Loading /> : null}
       {isError ? <ErrorMessage>Não conseguimos carregar seu dia agora.</ErrorMessage> : null}
       {data ? (

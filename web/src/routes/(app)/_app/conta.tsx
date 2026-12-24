@@ -12,7 +12,7 @@ import {
   useProfileQuery,
 } from '@/features/profile'
 import { authCopy, profileCopy } from '@/shared/copy'
-import { Button, Card, CardTitle, Column, Loading, PageColumns, PageHeader } from '@/shared/ui'
+import { Button, Card, CardTitle, Column, Illustration, Loading, PageColumns, PageHeader } from '@/shared/ui'
 
 function AccountRoute() {
   const me = useMe()
@@ -24,7 +24,9 @@ function AccountRoute() {
 
   return (
     <>
-      <PageHeader title={profileCopy.title} subtitle={profileCopy.subtitle} />
+      <PageHeader title={profileCopy.title} subtitle={profileCopy.subtitle}
+        art={<Illustration src="voce.webp" width={224} height={208} className="w-24" />}
+      />
       <PageColumns>
         <Column>
           <Card>
