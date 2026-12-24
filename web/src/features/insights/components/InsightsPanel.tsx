@@ -20,7 +20,7 @@ export function InsightsPanel({ insights }: { insights: InsightsOut }) {
 
   return (
     // `auto-rows-min` para um card curto não esticar à altura do vizinho.
-    <div className="flex flex-col gap-4 lg:grid lg:auto-rows-min lg:grid-cols-2">
+    <div className="flex flex-col gap-4 lg:grid lg:auto-rows-min lg:grid-cols-2 lg:items-start">
       <Card>
         <CardTitle>{insightsCopy.cycle.title}</CardTitle>
         <p className="pt-2 font-title text-3xl font-extrabold text-primary">
