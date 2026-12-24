@@ -2,10 +2,13 @@
 
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from httpx import AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from orbita.core.config import settings
+from orbita.modules.billing import dev_router
 from orbita.modules.billing.adapters.fake import signature_for
 
 
@@ -102,3 +105,24 @@ async def test_entitlements_are_isolated_per_user(
 ) -> None:
     await _webhook(client, kind="subscription_paid", provider_ref="sub_3", user_id=user_a["id"])
     assert (await other_client.get("/me/entitlements")).json()["plan"] == "free"
+
+
+async def test_dev_checkout_grants_access(client: AsyncClient, user_a: dict[str, object]) -> None:
+    """O atalho de dev libera pelo mesmo webhook da produção, não por um desvio."""
+    checkout_url = (await client.post("/me/subscription/checkout")).json()["checkout_url"]
+    ref = checkout_url.split("ref=")[1]
+
+    response = await client.get("/dev/billing/pay", params={"ref": ref})
+
+    assert response.status_code == 303
+    assert (await client.get("/me/entitlements")).json()["plan"] == "plus"
+
+
+async def test_dev_checkout_requires_session(client: AsyncClient) -> None:
+    assert (await client.get("/dev/billing/pay", params={"ref": "sub_x"})).status_code == 401
+
+
+async def test_dev_checkout_is_off_outside_dev(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Em produção a rota não chega nem a ser registrada."""
+    monkeypatch.setattr(settings, "env", "production")
+    assert dev_router.is_enabled() is False

@@ -17,6 +17,11 @@ from orbita.modules.billing.ports import Checkout, WebhookEvent
 SUBSCRIPTION_PERIOD_DAYS = 30
 
 
+def _dev_checkout_url(ref: str) -> str:
+    """Leva ao atalho de `dev_router`, que assina o webhook e volta para o app."""
+    return f"{settings.public_api_url}/api/v1/dev/billing/pay?ref={ref}"
+
+
 class FakePaymentGateway:
     name = "fake"
 
@@ -25,18 +30,14 @@ class FakePaymentGateway:
     ) -> Checkout:
         _ = payer_email
         ref = f"sub_{plan_code}_{user_id}"
-        return Checkout(
-            checkout_url=f"{settings.checkout_return_url}?checkout={ref}", provider_ref=ref
-        )
+        return Checkout(checkout_url=_dev_checkout_url(ref), provider_ref=ref)
 
     async def create_one_off_checkout(
         self, *, user_id: str, payer_email: str, report_id: str, amount_cents: int
     ) -> Checkout:
         ref = f"one_{report_id}_{amount_cents}"
         _ = (user_id, payer_email)
-        return Checkout(
-            checkout_url=f"{settings.checkout_return_url}?checkout={ref}", provider_ref=ref
-        )
+        return Checkout(checkout_url=_dev_checkout_url(ref), provider_ref=ref)
 
     async def cancel_subscription(self, *, provider_ref: str) -> None:
         _ = provider_ref

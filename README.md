@@ -65,9 +65,23 @@ O PDF é gerado com WeasyPrint, que carrega as libs de render do Pango/Cairo
   oficial está em
   <https://doc.courtbouillon.org/weasyprint/stable/first_steps.html#windows>.
 
+### Testar o Plus sem pagar
+
+Em desenvolvimento o `PAYMENT_PROVIDER=fake` manda o botão **Assinar o Plus**
+para um atalho da própria API, em vez de um gateway. Clicar nele libera o
+acesso na hora e volta para `/plano` — dá para gerar relatório completo e ver
+os insights avançados sem cartão nenhum.
+
+O atalho assina um webhook e entra pelo mesmo `handle_webhook` da produção, de
+modo que o que você testa é o caminho real de liberação. Ele só existe com
+`ORBITA_ENV` em `local` ou `test` **e** `PAYMENT_PROVIDER=fake`: fora disso a
+rota não chega a ser registrada.
+
+Para voltar a ser grátis, é só cancelar a assinatura em **Você → Plano**.
+
 ## Deploy
 
-Vercel (front) + Fly.io (API) + Supabase (banco): ver `docs/deploy.md`.
+Vercel (front) + Render (API) + Supabase (banco): ver `docs/deploy.md`.
 
 ## Comandos
 

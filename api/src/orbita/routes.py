@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from orbita.modules.admin.router import router as admin_router
 from orbita.modules.auth.router import router as auth_router
+from orbita.modules.billing import dev_router
 from orbita.modules.billing.router import router as billing_router
 from orbita.modules.consent.router import router as consent_router
 from orbita.modules.cycles.router import router as cycles_router
@@ -24,3 +25,7 @@ api_router.include_router(billing_router)
 api_router.include_router(reports_router)
 api_router.include_router(privacy_router)
 api_router.include_router(admin_router)
+
+if dev_router.is_enabled():
+    # Atalho de checkout do ambiente de desenvolvimento; fora dele não existe rota.
+    api_router.include_router(dev_router.router)
