@@ -42,7 +42,7 @@ export function LifeStageStep({
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="rounded-md bg-olive-bg p-3 text-sm text-ink-2">
+      <p className="rounded-md bg-olive-bg p-3 text-sm text-olive">
         {onboardingCopy.stage.privacy}
       </p>
       <ChoiceList

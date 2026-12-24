@@ -5,7 +5,7 @@ import { legal } from '../copy/legal'
 /** Aviso médico obrigatório em toda tela de previsão e no relatório. */
 export function MedicalDisclaimer({ className }: { className?: string }) {
   return (
-    <p className={cn('rounded-md bg-olive-bg p-3 text-sm text-ink-2', className)}>
+    <p className={cn('rounded-md bg-olive-bg p-3 text-sm text-olive', className)}>
       {legal.medicalDisclaimer}
     </p>
   )

@@ -13,9 +13,9 @@ function InsightsRoute() {
       {isPending ? <Loading /> : null}
       {isError ? <ErrorMessage>Não conseguimos carregar seus insights agora.</ErrorMessage> : null}
       {data ? (
-        <div className="flex flex-col gap-4">
-          <InsightsPanel insights={data} />
-          {data.advanced_available ? null : (
+        <InsightsPanel
+          insights={data}
+          advancedLocked={
             <Paywall
               feature="advanced_insights"
               title={insightsCopy.advanced.title}
@@ -28,8 +28,8 @@ function InsightsRoute() {
             >
               <span />
             </Paywall>
-          )}
-        </div>
+          }
+        />
       ) : null}
     </>
   )

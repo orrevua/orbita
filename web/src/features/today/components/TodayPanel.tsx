@@ -67,7 +67,7 @@ export function TodayPanel({ today }: { today: TodayOut }) {
         <GentleNotice key={notice}>{todayCopy.notices[notice as Notice]}</GentleNotice>
       ))}
 
-      <p className="rounded-lg bg-olive-bg p-4 text-sm text-ink-2">
+      <p className="rounded-lg bg-olive-bg p-4 text-sm text-olive">
         {todayCopy.focus[today.focus as Focus] ?? todayCopy.focus.registro}
       </p>
 
