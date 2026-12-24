@@ -7,12 +7,17 @@ do banco (dump, backup, acesso administrativo).
 import base64
 import hashlib
 import hmac
+import logging
 import os
 import secrets
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from orbita.core.config import settings
+from orbita.core.errors import ServiceUnavailable
+
+logger = logging.getLogger(__name__)
 
 _NONCE_BYTES = 12
 
@@ -34,7 +39,17 @@ def encrypt(plaintext: str) -> str:
 def decrypt(token: str) -> str:
     raw = base64.b64decode(token)
     nonce, data = raw[:_NONCE_BYTES], raw[_NONCE_BYTES:]
-    return AESGCM(_key()).decrypt(nonce, data, None).decode("utf-8")
+    try:
+        return AESGCM(_key()).decrypt(nonce, data, None).decode("utf-8")
+    except InvalidTag as error:
+        # Trocar a FIELD_ENCRYPTION_KEY torna ilegível o que já estava gravado.
+        # Devolver vazio esconderia perda de dado, então a resposta falha — mas
+        # com uma causa legível, em vez de um stack trace de InvalidTag.
+        logger.error("campo não decifrado: a FIELD_ENCRYPTION_KEY não é a que gravou o dado")
+        raise ServiceUnavailable(
+            "Não foi possível ler um dado criptografado da sua conta.",
+            code="dado_ilegivel",
+        ) from error
 
 
 def encrypt_optional(plaintext: str | None) -> str | None:
